@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="inovix-light" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Racing Car Game - INOVIX</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dejavu-sans@5.3.0/400.css">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    try {
+      var _t = localStorage.getItem('ix-theme');
+      if (!_t) _t = (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches) ? 'inovix-original' : 'inovix-light';
+      var _lt = {'inovix-light': 1, 'github-light': 1, 'solarized-light': 1};
+      document.documentElement.dataset.theme = _t;
+      document.documentElement.dataset.colorScheme = _lt[_t] ? 'light' : 'dark';
+    } catch (e) {}
+  </script>
+  <style>
+
+/* Canonical application tokens (exact values) */
+:root{
+--color-navy-50:#F3F7FC;--color-navy-100:#E8EFF8;--color-navy-200:#D4E1EF;--color-navy-300:#B6CADE;--color-navy-400:#8CA8C5;--color-navy-500:#6084A9;--color-navy-600:#356391;--color-navy-700:#1F4A73;--color-navy-800:#143656;--color-navy-900:#092540;--color-navy-950:#03182D;--color-navy-975:#010D1C;
+--color-navy:#03182D;--color-navy-content:#FCFCFC;--color-brand:#03182D;--color-brand-content:#FCFCFC;--color-brand-strong:#010D1C;--color-brand-soft:#E8EFF8;
+--color-surface-base:#F8FAFD;--color-surface-raised:#FFFFFF;--color-surface-sunken:#EFF3F8;--color-surface-overlay:#FFFFFF;--color-surface-inverse:#03182D;
+--color-text-primary:#03182D;--color-text-secondary:#354A5F;--color-text-tertiary:#4F6277;--color-text-disabled:#89939E;--color-text-on-brand:#FCFCFC;--color-text-on-error:#FCFCFC;
+--color-primary:#03182D;--color-primary-content:#FCFCFC;--color-secondary:#1F4A73;--color-secondary-content:#FCFCFC;
+--color-accent:#0961BB;--color-accent-hover:#024E9A;--color-accent-soft:#E4F0FF;--color-accent-content:#FCFCFC;
+--color-neutral:#5B646F;--color-neutral-content:#F8F8F8;--color-info:#006C97;--color-info-content:#FCFCFC;--color-success:#156F41;--color-success-content:#FCFCFC;--color-warning:#E6AC3D;--color-warning-content:#2E1E0A;--color-error:#B02A2D;--color-error-content:#FCFCFC;
+--color-border:#DBE2E9;--color-border-strong:#AEB9C4;--color-border-focus:#0961BB;--color-selection:#BADBFE;--color-selection-text:#03182D;--color-skeleton-base:#E5EAF0;--color-skeleton-shine:#F6F9FC;--color-scrim:#010D1C;
+--color-header-bg:#03182D;--color-header-text:#FCFCFC;--color-header-border:#143656;
+--space-0:0;--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+--space-gutter:clamp(1rem,4vw,3rem);--space-section:clamp(2rem,6vw,5rem);--space-inline:clamp(.75rem,2vw,1.5rem);
+--radius-none:0;--radius-xs:.125rem;--radius-sm:.25rem;--radius-md:.5rem;--radius-lg:1rem;--radius-xl:1.5rem;--radius-2xl:2rem;--radius-full:999rem;
+--shadow-xs:0 1px 2px rgb(3 24 45 / 0.06);--shadow-sm:0 1px 3px rgb(3 24 45 / 0.08), 0 1px 2px rgb(3 24 45 / 0.04);--shadow-md:0 4px 6px rgb(3 24 45 / 0.07), 0 2px 4px rgb(3 24 45 / 0.05);--shadow-lg:0 10px 15px rgb(3 24 45 / 0.08), 0 4px 6px rgb(3 24 45 / 0.05);--shadow-xl:0 20px 25px rgb(3 24 45 / 0.10), 0 8px 10px rgb(3 24 45 / 0.06);--shadow-focus-glow:0 0 0 3px rgb(9 97 187 / 0.35);
+--z-base:0;--z-raised:10;--z-sticky:20;--z-sidebar:25;--z-header:30;--z-dropdown:40;--z-sticky-content:50;--z-overlay:60;--z-drawer:65;--z-modal:70;--z-popover:80;--z-toast:90;--z-tooltip:100;--z-max:200;
+--font-ui:"Inter",system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--font-display:"Inter",system-ui,sans-serif;--font-mono:"DejaVu Sans Mono",ui-monospace,monospace;
+--text-2xs:clamp(.5625rem,.5rem + .2vw,.625rem);--text-xs:clamp(.625rem,.575rem + .2vw,.75rem);--text-sm:clamp(.75rem,.7rem + .2vw,.875rem);--text-base:clamp(.875rem,.8rem + .3vw,1rem);--text-lg:clamp(1rem,.9rem + .4vw,1.125rem);--text-xl:clamp(1.125rem,1rem + .5vw,1.25rem);--text-2xl:clamp(1.25rem,1.1rem + .6vw,1.5rem);--text-3xl:clamp(1.5rem,1.25rem + .9vw,1.875rem);--text-4xl:clamp(1.875rem,1.5rem + 1.2vw,2.25rem);--text-5xl:clamp(2.25rem,1.75rem + 1.6vw,3rem);--text-display:clamp(2.5rem,2rem + 2.5vw,4.5rem);
+--duration-instant:0ms;--duration-fast:150ms;--duration-normal:250ms;--duration-slow:400ms;--duration-slower:700ms;--duration-skeleton-shimmer:1400ms;--duration-toast:4000ms;--duration-tooltip-delay:300ms;
+--ease-standard:cubic-bezier(0.4, 0, 0.2, 1);--ease-accelerate:cubic-bezier(0.55, 0.06, 0.68, 0.19);--ease-decelerate:cubic-bezier(0.22, 1, 0.36, 1);--ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);
+--icon-size-sm:1rem;--icon-size-md:1.25rem;--icon-size-lg:1.5rem;--icon-size-xl:2rem;--icon-stroke-thin:1.5;--icon-stroke-regular:2;--icon-stroke-thick:2.5;
+--touch-target-min:2.75rem;--touch-target-comfort:3rem;--glass-blur:.75rem;--glass-saturate:saturate(180%);
+--logo-font-family:"DejaVu Sans";--logo-font-weight:400;--logo-on-navy:#FCFCFC;--logo-on-light:#03182D;--logo-min-font-size:.625rem;--logo-touch-target:2.75rem;
+--chart-1:#1F4A73;--chart-2:#E48E26;--chart-3:#039C89;--chart-4:#C13E2E;--chart-5:#6AB8E4;--chart-6:#B55D92;--chart-7:#E8D34F;--chart-8:#576574;--chart-9:#6A55B8;--chart-10:#77A246;--chart-11:#026266;--chart-12:#CC8B8A;
+--sound-enabled:false;--sound-volume:.5;--haptic-enabled:false;--grid-columns:12;
+--scrollbar-width:.5rem;--scrollbar-thumb:var(--color-border-strong);--scrollbar-thumb-hover:var(--color-text-tertiary);--scrollbar-track:transparent;--scrollbar-corner:var(--color-surface-sunken);
+/* Presentation tokens (deck scale, exact values) */
+--u:min(1vw,1.7778vh);--t-title:max(22px,calc(var(--u)*2.75));--t-h3:max(14px,calc(var(--u)*1.32));--t-body:max(12px,calc(var(--u)*1.02));--t-sm:max(11.5px,calc(var(--u)*.88));--t-xs:max(10.5px,calc(var(--u)*.74));--glass-flat:rgba(255,255,255,.045)
+}
+:root[data-color-scheme=dark]{
+--color-brand-soft:#192F46;--color-surface-base:#010D1C;--color-surface-raised:#0A1F34;--color-surface-sunken:#000713;--color-surface-overlay:#13293F;--color-surface-inverse:#F8FAFD;
+--color-text-primary:#E8EDF3;--color-text-secondary:#B4BFCA;--color-text-tertiary:#93A0AE;--color-text-disabled:#5E6A77;--color-text-on-error:#010D1C;
+--color-primary:#79B6F4;--color-primary-content:#010D1C;--color-secondary:#213C59;--color-secondary-content:#E8EDF3;
+--color-accent:#79B6F4;--color-accent-hover:#96C9FE;--color-accent-soft:#0D2F4F;--color-accent-content:#010D1C;--color-neutral:#3C4958;--color-neutral-content:#E8EDF3;
+--color-info:#6DBBE8;--color-info-content:#010D1C;--color-success:#65C98C;--color-success-content:#010D1C;--color-warning:#EEC05B;--color-warning-content:#1F1306;--color-error:#F47B74;--color-error-content:#010D1C;
+--color-border:#222F3C;--color-border-strong:#425468;--color-border-focus:#80BDFB;--color-selection:#1B4A76;--color-selection-text:#FCFCFC;--color-skeleton-base:#172534;--color-skeleton-shine:#233447;--color-scrim:#000207;
+--shadow-xs:0 1px 2px rgb(0 0 0 / 0.30);--shadow-sm:0 1px 3px rgb(0 0 0 / 0.40), 0 1px 2px rgb(0 0 0 / 0.25);--shadow-md:0 4px 6px rgb(0 0 0 / 0.35), 0 2px 4px rgb(0 0 0 / 0.25);--shadow-lg:0 10px 15px rgb(0 0 0 / 0.40), 0 4px 6px rgb(0 0 0 / 0.30);--shadow-xl:0 20px 25px rgb(0 0 0 / 0.50), 0 8px 10px rgb(0 0 0 / 0.35);--shadow-focus-glow:0 0 0 3px rgb(121 182 244 / 0.55);
+--chart-1:#446F9B;--chart-2:#FFBF81;--chart-3:#3DC6B1;--chart-4:#EF6856;--chart-5:#ACE0FE;--chart-6:#E185BA;--chart-7:#E8D34F;--chart-8:#7C8B9B;--chart-9:#8F7CE3;--chart-10:#9FCB6F;--chart-11:#048B91;--chart-12:#F7B3B2;
+--green:#22C55E;--red:#F87171;--yellow:#FACC15;--orange:#FB923C;--teal:#2DD4BF;--amber:#FBBF24;
+--color-success-content:#070B14;--color-error-content:#070B14;--color-warning-content:#070B14;--color-teal-content:#070B14;--color-orange-content:#070B14
+}
+:root[data-color-scheme=light]{
+--green:#156F41;--red:#B02A2D;--yellow:#9A6700;--orange:#B43D0A;--teal:#0E6B63;--amber:#9A6700;
+--color-success-content:#FFFFFF;--color-error-content:#FFFFFF;--color-warning-content:#FFFFFF;--color-teal-content:#FFFFFF;--color-orange-content:#FFFFFF
+}
+::selection{background:var(--color-selection);color:var(--color-selection-text)}
+
+:root{--blue:#3B82F6;--cyan:#22D3EE;--teal:#2DD4BF;--violet:#9B7BFF;--amber:#FBBF24;--red:#EF4444;--green:#22C55E;--yellow:#FACC15;--orange:#F97316;--accent:var(--color-accent,#22D3EE);--orb:var(--orb-op,.26);--hdr-bg:color-mix(in srgb,var(--bg2) 86%,transparent);
+--fd:'Sora',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--r-sm:8px;--r-md:12px;--r-lg:20px;--ease:cubic-bezier(.2,.75,.15,1);
+--t-h1:clamp(2rem,4vw,3.25rem);--t-h2:clamp(1.4rem,2.2vw,1.9rem);--t-body:.95rem;--t-sm:.82rem;--t-xs:.72rem}
+/* ===== 20 Categorized Light & Dark Themes (synced with Chatbot Generator) ===== */
+:root[data-theme="inovix-light"]{color-scheme:light;--bg:#F5F8FF;--bg2:#E8EFFF;--ink:#0B1633;--mut:#4A5B80;--dim:#5E6B89;--line:rgba(11,22,51,.13);--glass:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.72));--surf:rgba(11,22,51,.045);--shadow:0 20px 50px rgba(11,22,51,.09),inset 0 1px 0 rgba(255,255,255,.85);--orb-op:.16;--blue:#2461E5;--cyan:#06748F;--violet:#7C3AED;--color-surface-base:#F5F8FF;--color-surface-raised:#FFFFFF;--color-surface-sunken:#F5F8FF;--color-surface-overlay:#F5F8FF;--color-text-primary:#0B1633;--color-text-secondary:#4A5B80;--color-text-tertiary:#5E6B89;--color-primary:#2461E5;--color-primary-content:#FFFFFF;--color-accent:#06748F;--color-accent-hover:#2563EB;--color-accent-soft:color-mix(in srgb,#0891B2 16%,transparent);--color-accent-content:#FFFFFF;--color-border:#D3DCF0;--color-border-strong:#D3DCF0;--color-border-focus:#0891B2;--color-selection:color-mix(in srgb,#2563EB 22%,transparent);--color-selection-text:#0B1633;--color-violet-content:#FFFFFF;}
+:root[data-theme="github-light"]{color-scheme:light;--bg:#F6F8FA;--bg2:#EAEEF2;--ink:#1F2328;--mut:#636A73;--dim:#656B73;--line:rgba(11,22,51,.13);--glass:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.72));--surf:rgba(11,22,51,.045);--shadow:0 20px 50px rgba(11,22,51,.09),inset 0 1px 0 rgba(255,255,255,.85);--orb-op:.16;--blue:#0966D5;--cyan:#197935;--violet:#7C4CD5;--color-surface-base:#F6F8FA;--color-surface-raised:#FFFFFF;--color-surface-sunken:#F6F8FA;--color-surface-overlay:#F6F8FA;--color-text-primary:#1F2328;--color-text-secondary:#636A73;--color-text-tertiary:#656B73;--color-primary:#0966D5;--color-primary-content:#FFFFFF;--color-accent:#197935;--color-accent-hover:#0969DA;--color-accent-soft:color-mix(in srgb,#1A7F37 16%,transparent);--color-accent-content:#FFFFFF;--color-border:#D0D7DE;--color-border-strong:#D0D7DE;--color-border-focus:#1A7F37;--color-selection:color-mix(in srgb,#0969DA 22%,transparent);--color-selection-text:#1F2328;--color-violet-content:#FFFFFF;}
+:root[data-theme="solarized-light"]{color-scheme:light;--bg:#FDF6E3;--bg2:#EEE8D5;--ink:#073642;--mut:#556A70;--dim:#5D696B;--line:rgba(11,22,51,.13);--glass:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.72));--surf:rgba(11,22,51,.045);--shadow:0 20px 50px rgba(11,22,51,.09),inset 0 1px 0 rgba(255,255,255,.85);--orb-op:.16;--blue:#1D6BA2;--cyan:#1E726C;--violet:#5C60A6;--color-surface-base:#FDF6E3;--color-surface-raised:#FDF6E3;--color-surface-sunken:#FDF6E3;--color-surface-overlay:#EEE8D5;--color-text-primary:#073642;--color-text-secondary:#556A70;--color-text-tertiary:#5D696B;--color-primary:#1D6BA2;--color-primary-content:#FDF6E3;--color-accent:#1E726C;--color-accent-hover:#268BD2;--color-accent-soft:color-mix(in srgb,#2AA198 16%,transparent);--color-accent-content:#FDF6E3;--color-border:#D3CCB8;--color-border-strong:#D3CCB8;--color-border-focus:#2AA198;--color-selection:color-mix(in srgb,#268BD2 22%,transparent);--color-selection-text:#073642;--color-violet-content:#FFFFFF;}
+:root[data-theme="inovix-dark"]{color-scheme:dark;--bg:#010D1C;--bg2:#0A1F34;--ink:#E8EDF3;--mut:#B4BFCA;--dim:#7D8FA3;--line:color-mix(in srgb,#79B6F4 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#13293F 78%,rgba(255,255,255,.06)),color-mix(in srgb,#0A1F34 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#79B6F4;--cyan:#22D3EE;--violet:#9B7BFF;--color-surface-base:#010D1C;--color-surface-raised:#0A1F34;--color-surface-sunken:#010D1C;--color-surface-overlay:#13293F;--color-text-primary:#E8EDF3;--color-text-secondary:#B4BFCA;--color-text-tertiary:#7D8FA3;--color-primary:#79B6F4;--color-primary-content:#010D1C;--color-accent:#22D3EE;--color-accent-hover:#79B6F4;--color-accent-soft:color-mix(in srgb,#22D3EE 16%,transparent);--color-accent-content:#010D1C;--color-border:#222F3C;--color-border-strong:#222F3C;--color-border-focus:#22D3EE;--color-selection:color-mix(in srgb,#79B6F4 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="inovix-original"]{color-scheme:dark;--bg:#050A1C;--bg2:#0A1330;--ink:#EAF0FF;--mut:#9DABD0;--dim:#7080A8;--line:color-mix(in srgb,#3B82F6 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#101B42 78%,rgba(255,255,255,.06)),color-mix(in srgb,#0A1330 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#3B82F6;--cyan:#22D3EE;--violet:#9B7BFF;--color-surface-base:#050A1C;--color-surface-raised:#0A1330;--color-surface-sunken:#050A1C;--color-surface-overlay:#101B42;--color-text-primary:#EAF0FF;--color-text-secondary:#9DABD0;--color-text-tertiary:#7080A8;--color-primary:#3B82F6;--color-primary-content:#070B14;--color-accent:#22D3EE;--color-accent-hover:#3B82F6;--color-accent-soft:color-mix(in srgb,#22D3EE 16%,transparent);--color-accent-content:#070B14;--color-border:#26335E;--color-border-strong:#26335E;--color-border-focus:#22D3EE;--color-selection:color-mix(in srgb,#3B82F6 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="github-dark"]{color-scheme:dark;--bg:#090C10;--bg2:#0D1117;--ink:#E6EDF3;--mut:#8B949E;--dim:#767E88;--line:color-mix(in srgb,#58A6FF 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#161B22 78%,rgba(255,255,255,.06)),color-mix(in srgb,#0D1117 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#58A6FF;--cyan:#3FB950;--violet:#BC8CFF;--color-surface-base:#090C10;--color-surface-raised:#0D1117;--color-surface-sunken:#090C10;--color-surface-overlay:#161B22;--color-text-primary:#E6EDF3;--color-text-secondary:#8B949E;--color-text-tertiary:#767E88;--color-primary:#58A6FF;--color-primary-content:#0D1117;--color-accent:#3FB950;--color-accent-hover:#58A6FF;--color-accent-soft:color-mix(in srgb,#3FB950 16%,transparent);--color-accent-content:#0D1117;--color-border:#30363D;--color-border-strong:#30363D;--color-border-focus:#3FB950;--color-selection:color-mix(in srgb,#58A6FF 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="dracula"]{color-scheme:dark;--bg:#1E1F29;--bg2:#282A36;--ink:#F8F8F2;--mut:#9AA6D6;--dim:#8592B8;--line:color-mix(in srgb,#BD93F9 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#343746 78%,rgba(255,255,255,.06)),color-mix(in srgb,#282A36 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#BD93F9;--cyan:#FF79C6;--violet:#8BE9FD;--color-surface-base:#1E1F29;--color-surface-raised:#282A36;--color-surface-sunken:#1E1F29;--color-surface-overlay:#343746;--color-text-primary:#F8F8F2;--color-text-secondary:#9AA6D6;--color-text-tertiary:#8592B8;--color-primary:#BD93F9;--color-primary-content:#282A36;--color-accent:#FF79C6;--color-accent-hover:#BD93F9;--color-accent-soft:color-mix(in srgb,#FF79C6 16%,transparent);--color-accent-content:#282A36;--color-border:#44475A;--color-border-strong:#44475A;--color-border-focus:#FF79C6;--color-selection:color-mix(in srgb,#BD93F9 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="monokai"]{color-scheme:dark;--bg:#1E1F1A;--bg2:#272822;--ink:#F8F8F2;--mut:#A59F85;--dim:#939081;--line:color-mix(in srgb,#A6E22E 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#3E3D32 78%,rgba(255,255,255,.06)),color-mix(in srgb,#272822 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#A6E22E;--cyan:#FA508D;--violet:#AE81FF;--color-surface-base:#1E1F1A;--color-surface-raised:#272822;--color-surface-sunken:#1E1F1A;--color-surface-overlay:#3E3D32;--color-text-primary:#F8F8F2;--color-text-secondary:#A59F85;--color-text-tertiary:#939081;--color-primary:#A6E22E;--color-primary-content:#272822;--color-accent:#FA508D;--color-accent-hover:#A6E22E;--color-accent-soft:color-mix(in srgb,#F92672 16%,transparent);--color-accent-content:#272822;--color-border:#49483E;--color-border-strong:#49483E;--color-border-focus:#F92672;--color-selection:color-mix(in srgb,#A6E22E 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="one-dark"]{color-scheme:dark;--bg:#1E222A;--bg2:#282C34;--ink:#D7DAE0;--mut:#9DA5B4;--dim:#8F949F;--line:color-mix(in srgb,#61AFEF 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#21252B 78%,rgba(255,255,255,.06)),color-mix(in srgb,#282C34 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#61AFEF;--cyan:#C678DD;--violet:#56B6C2;--color-surface-base:#1E222A;--color-surface-raised:#282C34;--color-surface-sunken:#1E222A;--color-surface-overlay:#21252B;--color-text-primary:#D7DAE0;--color-text-secondary:#9DA5B4;--color-text-tertiary:#8F949F;--color-primary:#61AFEF;--color-primary-content:#282C34;--color-accent:#C678DD;--color-accent-hover:#61AFEF;--color-accent-soft:color-mix(in srgb,#C678DD 16%,transparent);--color-accent-content:#282C34;--color-border:#3E4451;--color-border-strong:#3E4451;--color-border-focus:#C678DD;--color-selection:color-mix(in srgb,#61AFEF 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="tokyo-night"]{color-scheme:dark;--bg:#13141C;--bg2:#1A1B26;--ink:#C0CAF5;--mut:#8A93B8;--dim:#7D83A4;--line:color-mix(in srgb,#7AA2F7 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#24283B 78%,rgba(255,255,255,.06)),color-mix(in srgb,#1A1B26 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#7AA2F7;--cyan:#BB9AF7;--violet:#7DCFFF;--color-surface-base:#13141C;--color-surface-raised:#1A1B26;--color-surface-sunken:#13141C;--color-surface-overlay:#24283B;--color-text-primary:#C0CAF5;--color-text-secondary:#8A93B8;--color-text-tertiary:#7D83A4;--color-primary:#7AA2F7;--color-primary-content:#1A1B26;--color-accent:#BB9AF7;--color-accent-hover:#7AA2F7;--color-accent-soft:color-mix(in srgb,#BB9AF7 16%,transparent);--color-accent-content:#1A1B26;--color-border:#2F3549;--color-border-strong:#2F3549;--color-border-focus:#BB9AF7;--color-selection:color-mix(in srgb,#7AA2F7 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="catppuccin-mocha"]{color-scheme:dark;--bg:#141420;--bg2:#1E1E2E;--ink:#CDD6F4;--mut:#A6ADC8;--dim:#82879E;--line:color-mix(in srgb,#CBA6F7 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#313244 78%,rgba(255,255,255,.06)),color-mix(in srgb,#1E1E2E 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#CBA6F7;--cyan:#F5C2E7;--violet:#89B4FA;--color-surface-base:#141420;--color-surface-raised:#1E1E2E;--color-surface-sunken:#141420;--color-surface-overlay:#313244;--color-text-primary:#CDD6F4;--color-text-secondary:#A6ADC8;--color-text-tertiary:#82879E;--color-primary:#CBA6F7;--color-primary-content:#1E1E2E;--color-accent:#F5C2E7;--color-accent-hover:#CBA6F7;--color-accent-soft:color-mix(in srgb,#F5C2E7 16%,transparent);--color-accent-content:#1E1E2E;--color-border:#45475A;--color-border-strong:#45475A;--color-border-focus:#F5C2E7;--color-selection:color-mix(in srgb,#CBA6F7 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="nord"]{color-scheme:dark;--bg:#242933;--bg2:#2E3440;--ink:#ECEFF4;--mut:#D8DEE9;--dim:#81A1C1;--line:color-mix(in srgb,#88C0D0 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#3B4252 78%,rgba(255,255,255,.06)),color-mix(in srgb,#2E3440 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#88C0D0;--cyan:#82A2C1;--violet:#B793B1;--color-surface-base:#242933;--color-surface-raised:#2E3440;--color-surface-sunken:#242933;--color-surface-overlay:#3B4252;--color-text-primary:#ECEFF4;--color-text-secondary:#D8DEE9;--color-text-tertiary:#81A1C1;--color-primary:#88C0D0;--color-primary-content:#2E3440;--color-accent:#82A2C1;--color-accent-hover:#88C0D0;--color-accent-soft:color-mix(in srgb,#81A1C1 16%,transparent);--color-accent-content:#2E3440;--color-border:#4C566A;--color-border-strong:#4C566A;--color-border-focus:#81A1C1;--color-selection:color-mix(in srgb,#88C0D0 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="gruvbox-dark"]{color-scheme:dark;--bg:#1D2021;--bg2:#282828;--ink:#EBDBB2;--mut:#BDAE93;--dim:#9B8E80;--line:color-mix(in srgb,#FABD2F 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#3C3836 78%,rgba(255,255,255,.06)),color-mix(in srgb,#282828 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#FABD2F;--cyan:#FE8019;--violet:#D3869B;--color-surface-base:#1D2021;--color-surface-raised:#282828;--color-surface-sunken:#1D2021;--color-surface-overlay:#3C3836;--color-text-primary:#EBDBB2;--color-text-secondary:#BDAE93;--color-text-tertiary:#9B8E80;--color-primary:#FABD2F;--color-primary-content:#282828;--color-accent:#FE8019;--color-accent-hover:#FABD2F;--color-accent-soft:color-mix(in srgb,#FE8019 16%,transparent);--color-accent-content:#282828;--color-border:#504945;--color-border-strong:#504945;--color-border-focus:#FE8019;--color-selection:color-mix(in srgb,#FABD2F 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="solarized-dark"]{color-scheme:dark;--bg:#001E26;--bg2:#002B36;--ink:#EEE8D5;--mut:#93A1A1;--dim:#7F9298;--line:color-mix(in srgb,#268BD2 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#073642 78%,rgba(255,255,255,.06)),color-mix(in srgb,#002B36 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#3A96D6;--cyan:#2AA198;--violet:#858ACE;--color-surface-base:#001E26;--color-surface-raised:#002B36;--color-surface-sunken:#001E26;--color-surface-overlay:#073642;--color-text-primary:#EEE8D5;--color-text-secondary:#93A1A1;--color-text-tertiary:#7F9298;--color-primary:#3A96D6;--color-primary-content:#070B14;--color-accent:#2AA198;--color-accent-hover:#268BD2;--color-accent-soft:color-mix(in srgb,#2AA198 16%,transparent);--color-accent-content:#070B14;--color-border:#14424E;--color-border-strong:#14424E;--color-border-focus:#2AA198;--color-selection:color-mix(in srgb,#268BD2 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="matrix"]{color-scheme:dark;--bg:#010602;--bg2:#030B04;--ink:#C8FFD4;--mut:#6BE082;--dim:#3AA852;--line:color-mix(in srgb,#00FF41 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#071909 78%,rgba(255,255,255,.06)),color-mix(in srgb,#030B04 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#00FF41;--cyan:#39FF14;--violet:#00D26A;--color-surface-base:#010602;--color-surface-raised:#030B04;--color-surface-sunken:#010602;--color-surface-overlay:#071909;--color-text-primary:#C8FFD4;--color-text-secondary:#6BE082;--color-text-tertiary:#3AA852;--color-primary:#00FF41;--color-primary-content:#020B03;--color-accent:#39FF14;--color-accent-hover:#00FF41;--color-accent-soft:color-mix(in srgb,#39FF14 16%,transparent);--color-accent-content:#020B03;--color-border:#0F3D17;--color-border-strong:#0F3D17;--color-border-focus:#39FF14;--color-selection:color-mix(in srgb,#00FF41 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="cyberpunk"]{color-scheme:dark;--bg:#080116;--bg2:#0D0221;--ink:#F8F0FF;--mut:#B59CE6;--dim:#856BBC;--line:color-mix(in srgb,#FF007F 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#1A0B3B 78%,rgba(255,255,255,.06)),color-mix(in srgb,#0D0221 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#FF007F;--cyan:#00F0FF;--violet:#B533FF;--color-surface-base:#080116;--color-surface-raised:#0D0221;--color-surface-sunken:#080116;--color-surface-overlay:#1A0B3B;--color-text-primary:#F8F0FF;--color-text-secondary:#B59CE6;--color-text-tertiary:#856BBC;--color-primary:#FF007F;--color-primary-content:#070B14;--color-accent:#00F0FF;--color-accent-hover:#FF007F;--color-accent-soft:color-mix(in srgb,#00F0FF 16%,transparent);--color-accent-content:#070B14;--color-border:#3B1A6E;--color-border-strong:#3B1A6E;--color-border-focus:#00F0FF;--color-selection:color-mix(in srgb,#FF007F 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="synthwave"]{color-scheme:dark;--bg:#191224;--bg2:#241B2F;--ink:#F4EEF8;--mut:#B39DDB;--dim:#8F7FB4;--line:color-mix(in srgb,#FF7EDB 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#2E213D 78%,rgba(255,255,255,.06)),color-mix(in srgb,#241B2F 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#FF7EDB;--cyan:#36F9F6;--violet:#FEDE5D;--color-surface-base:#191224;--color-surface-raised:#241B2F;--color-surface-sunken:#191224;--color-surface-overlay:#2E213D;--color-text-primary:#F4EEF8;--color-text-secondary:#B39DDB;--color-text-tertiary:#8F7FB4;--color-primary:#FF7EDB;--color-primary-content:#1A102B;--color-accent:#36F9F6;--color-accent-hover:#FF7EDB;--color-accent-soft:color-mix(in srgb,#36F9F6 16%,transparent);--color-accent-content:#1A102B;--color-border:#493661;--color-border-strong:#493661;--color-border-focus:#36F9F6;--color-selection:color-mix(in srgb,#FF7EDB 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="emerald-neon"]{color-scheme:dark;--bg:#020D0A;--bg2:#031510;--ink:#ECFDF5;--mut:#6EE7B7;--dim:#34A87C;--line:color-mix(in srgb,#10B981 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#06261D 78%,rgba(255,255,255,.06)),color-mix(in srgb,#031510 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#10B981;--cyan:#34D399;--violet:#2DD4BF;--color-surface-base:#020D0A;--color-surface-raised:#031510;--color-surface-sunken:#020D0A;--color-surface-overlay:#06261D;--color-text-primary:#ECFDF5;--color-text-secondary:#6EE7B7;--color-text-tertiary:#34A87C;--color-primary:#10B981;--color-primary-content:#021A12;--color-accent:#34D399;--color-accent-hover:#10B981;--color-accent-soft:color-mix(in srgb,#34D399 16%,transparent);--color-accent-content:#021A12;--color-border:#0F4C3A;--color-border-strong:#0F4C3A;--color-border-focus:#34D399;--color-selection:color-mix(in srgb,#10B981 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="crimson-noir"]{color-scheme:dark;--bg:#0A0306;--bg2:#12060A;--ink:#FFE4E6;--mut:#FDA4AF;--dim:#B95E6F;--line:color-mix(in srgb,#F43F5E 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#210B12 78%,rgba(255,255,255,.06)),color-mix(in srgb,#12060A 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#F43F5E;--cyan:#FB7185;--violet:#FB923C;--color-surface-base:#0A0306;--color-surface-raised:#12060A;--color-surface-sunken:#0A0306;--color-surface-overlay:#210B12;--color-text-primary:#FFE4E6;--color-text-secondary:#FDA4AF;--color-text-tertiary:#B95E6F;--color-primary:#F43F5E;--color-primary-content:#070B14;--color-accent:#FB7185;--color-accent-hover:#F43F5E;--color-accent-soft:color-mix(in srgb,#FB7185 16%,transparent);--color-accent-content:#070B14;--color-border:#4C1423;--color-border-strong:#4C1423;--color-border-focus:#FB7185;--color-selection:color-mix(in srgb,#F43F5E 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+:root[data-theme="rose-pine"]{color-scheme:dark;--bg:#12101B;--bg2:#191724;--ink:#E0DEF4;--mut:#908CAA;--dim:#838097;--line:color-mix(in srgb,#EBBCBA 22%,rgba(255,255,255,.10));--glass:linear-gradient(160deg,color-mix(in srgb,#26233A 78%,rgba(255,255,255,.06)),color-mix(in srgb,#191724 82%,transparent));--surf:rgba(255,255,255,.055);--shadow:0 24px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);--orb-op:.38;--blue:#EBBCBA;--cyan:#C4A7E7;--violet:#9CCFD8;--color-surface-base:#12101B;--color-surface-raised:#191724;--color-surface-sunken:#12101B;--color-surface-overlay:#26233A;--color-text-primary:#E0DEF4;--color-text-secondary:#908CAA;--color-text-tertiary:#838097;--color-primary:#EBBCBA;--color-primary-content:#191724;--color-accent:#C4A7E7;--color-accent-hover:#EBBCBA;--color-accent-soft:color-mix(in srgb,#C4A7E7 16%,transparent);--color-accent-content:#191724;--color-border:#403D52;--color-border-strong:#403D52;--color-border-focus:#C4A7E7;--color-selection:color-mix(in srgb,#EBBCBA 22%,transparent);--color-selection-text:#FCFCFC;--color-violet-content:#070B14;}
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-ui);
+      background: var(--color-surface-base);
+      color: var(--color-text-primary);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #game-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .game-header {
+      min-height: var(--header-height);
+      background: var(--color-header-bg);
+      color: var(--color-header-text);
+      border-bottom: 1px solid var(--color-header-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-gutter);
+      z-index: var(--z-header);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* Canonical Three-Line INOVIX Lockup (DejaVu Sans 400) */
+    .lock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+      text-decoration: none;
+      color: var(--color-header-text);
+      font-family: 'DejaVu Sans', sans-serif;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    .lock .w {
+      font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+      letter-spacing: -0.02em;
+    }
+    .lock .d {
+      font-size: max(10px, clamp(0.58rem, 0.75vw, 0.7rem));
+      letter-spacing: 0.4em;
+      margin-top: 3px;
+    }
+    .lock .t {
+      font-size: max(10px, clamp(0.55rem, 0.7vw, 0.66rem));
+      letter-spacing: 0.01em;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+
+    /* Header Stats */
+    .game-stats {
+      display: flex;
+      gap: var(--space-2);
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: var(--color-navy-900);
+      border: 1px solid var(--color-header-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-1) var(--space-3);
+    }
+
+    .stat-label {
+      font-size: var(--text-xs);
+      color: var(--color-navy-300);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--color-header-text);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-value.accent { color: var(--color-navy-200); }
+    .stat-value.warning { color: var(--color-warning); }
+    .stat-value.success { color: var(--chart-3); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    /* Mandatory Header Theme Dropdown (#theme-dd) */
+    .theme-dd {
+      position: relative;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 2.5rem;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-header-border);
+      background: var(--color-navy-900);
+      color: var(--color-header-text);
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      cursor: var(--cursor-pointer);
+      transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+      white-space: nowrap;
+    }
+    .theme-btn:hover {
+      background: var(--color-navy-800);
+      border-color: var(--color-navy-500);
+    }
+    .theme-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus-glow);
+    }
+    .theme-btn .ic {
+      width: 0.95rem;
+      height: 0.95rem;
+      opacity: 0.85;
+      transition: transform var(--duration-fast) var(--ease-standard);
+    }
+    .theme-btn[aria-expanded="true"] .ic {
+      transform: rotate(180deg);
+    }
+    .tsw {
+      width: 1rem;
+      height: 1rem;
+      border-radius: var(--radius-full);
+      flex: none;
+      border: 1.5px solid var(--color-header-border);
+      display: inline-block;
+    }
+    .theme-menu {
+      position: absolute;
+      top: calc(100% + var(--space-2));
+      right: 0;
+      width: 17.5rem;
+      max-height: min(72vh, 460px);
+      overflow-y: auto;
+      padding: var(--space-2);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-overlay);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-xl);
+      z-index: var(--z-dropdown);
+      display: none;
+      color: var(--color-text-primary);
+    }
+    .theme-menu.open {
+      display: block;
+    }
+    .theme-cat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-2) var(--space-2) var(--space-1);
+      font-size: var(--text-2xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-top: var(--space-1);
+    }
+    .theme-cat:first-child { margin-top: 0; }
+    .theme-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2);
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-text-primary);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      text-align: left;
+      cursor: var(--cursor-pointer);
+      transition: background var(--duration-fast) var(--ease-standard);
+    }
+    .theme-opt:hover {
+      background: var(--color-brand-soft);
+    }
+    .theme-opt[aria-selected="true"] {
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+    .theme-opt .tname {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .theme-opt .tchk {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--color-accent);
+      opacity: 0;
+      flex: none;
+    }
+    .theme-opt[aria-selected="true"] .tchk {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      background: var(--color-navy-900);
+      border: 1px solid var(--color-header-border);
+      border-radius: var(--radius-md);
+      width: 2.5rem;
+      height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-header-text);
+      cursor: var(--cursor-pointer);
+      transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+    }
+    .icon-btn:hover {
+      background: var(--color-navy-800);
+      border-color: var(--color-navy-500);
+    }
+    .icon-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus-glow);
+    }
+
+    /* Main Canvas Area */
+    #canvas-wrapper {
+      flex: 1;
+      position: relative;
+      z-index: var(--z-base);
+      overflow: hidden;
+      background: var(--color-surface-base);
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Desktop Keyboard Hints */
+    .controls-hint {
+      position: absolute;
+      bottom: var(--space-4);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: var(--space-4);
+      background: var(--color-surface-overlay);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-2) var(--space-4);
+      box-shadow: var(--shadow-md);
+      z-index: var(--z-raised);
+      pointer-events: none;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text-secondary);
+      font-size: var(--text-xs);
+      white-space: nowrap;
+    }
+
+    .control-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      padding: 0 var(--space-2);
+    }
+
+    /* Touch / On-screen Controls */
+    .touch-controls {
+      position: absolute;
+      bottom: var(--space-4);
+      left: var(--space-4);
+      right: var(--space-4);
+      display: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: var(--z-sticky);
+      pointer-events: none;
+    }
+    .touch-cluster {
+      display: flex;
+      gap: var(--space-2);
+      pointer-events: auto;
+    }
+    .touch-btn {
+      min-width: var(--touch-target-comfort);
+      min-height: var(--touch-target-comfort);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-overlay);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-text-primary);
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      cursor: var(--cursor-pointer);
+      touch-action: manipulation;
+    }
+    .touch-btn:active {
+      background: var(--color-accent);
+      color: var(--color-accent-content);
+      transform: scale(0.96);
+    }
+    .touch-btn.boost {
+      background: var(--color-accent);
+      color: var(--color-accent-content);
+      border-color: var(--color-accent);
+    }
+
+    /* Overlays */
+    .overlay-panel {
+      position: absolute;
+      inset: 0;
+      background: rgb(1 13 28 / 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: var(--z-modal);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--duration-normal) var(--ease-standard), visibility var(--duration-normal);
+      padding: var(--space-4);
+    }
+
+    .overlay-panel.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .overlay-content {
+      background: var(--color-surface-overlay);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .overlay-title {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+      font-family: var(--font-display);
+    }
+
+    .overlay-subtitle {
+      font-size: var(--text-base);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-5);
+    }
+
+    .score-display {
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      color: var(--color-accent);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-2) 0;
+    }
+
+    .score-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .summary-card {
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+    .summary-card-label {
+      font-size: var(--text-2xs);
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .summary-card-val {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      margin-top: var(--space-1);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--touch-target-min);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: var(--cursor-pointer);
+      transition: background-color var(--duration-fast) var(--ease-standard),
+                  box-shadow var(--duration-fast) var(--ease-standard),
+                  transform var(--duration-fast) var(--ease-standard);
+    }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus-glow);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-primary-content);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-accent-hover);
+      color: var(--color-accent-content);
+    }
+    .btn-secondary {
+      background: var(--color-secondary);
+      color: var(--color-secondary-content);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text-primary);
+      border-color: var(--color-border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--color-surface-sunken);
+      border-color: var(--color-border-strong);
+    }
+    .btn-group {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: var(--space-6);
+    }
+
+    /* How-to-Play list */
+    .howto-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      text-align: left;
+      margin-bottom: var(--space-4);
+    }
+    .howto-row {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+    }
+    .howto-icon {
+      flex-shrink: 0;
+      width: 2.75rem;
+      height: 2.75rem;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .howto-row h3 {
+      font-size: var(--text-base);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+      color: var(--color-text-primary);
+    }
+    .howto-row p, .howto-row li {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+    .howto-row ul {
+      padding-left: var(--space-4);
+    }
+
+    /* Settings Drawer */
+    .settings-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(1 13 28 / 0.45);
+      z-index: var(--z-overlay);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--duration-fast) var(--ease-standard), visibility var(--duration-fast);
+    }
+    .settings-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .settings-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--sidebar-width-expanded);
+      max-width: 100%;
+      background: var(--color-surface-raised);
+      border-left: 1px solid var(--color-border);
+      z-index: var(--z-drawer);
+      transform: translateX(100%);
+      transition: transform var(--duration-normal) var(--ease-standard);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+    }
+    .settings-panel.open {
+      transform: translateX(0);
+    }
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .settings-title {
+      font-size: var(--text-xl);
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    .settings-close {
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      cursor: var(--cursor-pointer);
+      padding: var(--space-2);
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .settings-close:hover {
+      background: var(--color-surface-sunken);
+      color: var(--color-text-primary);
+    }
+    .settings-body {
+      flex: 1;
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .setting-label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+    .setting-description {
+      font-size: var(--text-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .toggle {
+      position: relative;
+      width: 3.25rem;
+      height: 1.75rem;
+      background: var(--color-border-strong);
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: var(--cursor-pointer);
+      transition: background-color var(--duration-fast) var(--ease-standard);
+      flex-shrink: 0;
+    }
+    .toggle:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus-glow);
+    }
+    .toggle.active {
+      background: var(--color-accent);
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(1.75rem - 4px);
+      height: calc(1.75rem - 4px);
+      background: var(--color-surface-raised);
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--duration-fast) var(--ease-standard);
+    }
+    .toggle.active::after {
+      transform: translateX(1.5rem);
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: var(--color-border);
+      border-radius: var(--radius-full);
+      outline: none;
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      background: var(--color-accent);
+      border-radius: var(--radius-full);
+      cursor: var(--cursor-pointer);
+    }
+    .slider::-moz-range-thumb {
+      width: 1.15rem;
+      height: 1.15rem;
+      background: var(--color-accent);
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: var(--cursor-pointer);
+    }
+    .slider-value {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+      min-width: 2.75rem;
+      text-align: right;
+    }
+
+    .select {
+      min-height: var(--touch-target-min);
+      padding: 0 var(--space-4);
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-text-primary);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      cursor: var(--cursor-pointer);
+    }
+    .select:focus-visible {
+      outline: none;
+      border-color: var(--color-border-focus);
+      box-shadow: var(--shadow-focus-glow);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .stat-label { display: none; }
+      .lock .t { display: none; }
+    }
+    @media (max-width: 680px) {
+      .game-header {
+        padding: var(--space-2) var(--space-3);
+      }
+      .lock .d { display: none; }
+      .theme-btn .tlabel { display: none; }
+      .controls-hint { display: none; }
+      .touch-controls { display: flex; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .controls-hint { display: none; }
+      .touch-controls { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <header class="game-header" role="banner">
+      <a href="#top" class="lock" aria-label="INOVIX SOFTWARE LABS home" onclick="return false;">
+        <span class="w">INOVIX</span>
+        <span class="d">SOFTWARE LABS</span>
+        <span class="t">Engineering Intelligence. Securing the Future.</span>
+      </a>
+
+      <div class="game-stats" role="region" aria-label="Game Statistics">
+        <div class="stat-item" title="Score">
+          <span class="stat-label">Score</span>
+          <span class="stat-value accent" id="score-display">0</span>
+        </div>
+        <div class="stat-item" title="Distance">
+          <span class="stat-label">Dist</span>
+          <span class="stat-value" id="distance-display">0m</span>
+        </div>
+        <div class="stat-item" title="Speed">
+          <span class="stat-label">Speed</span>
+          <span class="stat-value warning" id="speed-display">0 km/h</span>
+        </div>
+        <div class="stat-item" title="Lives">
+          <span class="stat-label">Lives</span>
+          <span class="stat-value success" id="lives-display">3</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-dd" id="theme-dd">
+          <button aria-expanded="false" aria-haspopup="listbox" aria-label="Select color theme" class="theme-btn" id="tt" type="button">
+            <span class="tsw" id="tt-swatch"></span>
+            <span class="tlabel" id="tt-label">Inovix Light</span>
+            <i data-lucide="chevron-down" class="ic"></i>
+          </button>
+          <div aria-label="Color themes" class="theme-menu" id="tt-menu" role="listbox"></div>
+        </div>
+        <button class="icon-btn" id="pause-btn" aria-label="Pause or resume game" title="Pause (P)" type="button">
+          <i data-lucide="pause" style="width:1.1rem;height:1.1rem;"></i>
+        </button>
+        <button class="icon-btn" id="settings-btn" aria-label="Open settings" title="Settings" type="button">
+          <i data-lucide="settings" style="width:1.1rem;height:1.1rem;"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="canvas-wrapper" role="main" aria-label="Racing game canvas">
+      <canvas id="game-canvas"></canvas>
+
+      <div class="controls-hint" role="region" aria-label="Keyboard controls">
+        <div class="control-item"><kbd class="control-key">←</kbd><kbd class="control-key">→</kbd><span>Steer</span></div>
+        <div class="control-item"><kbd class="control-key">↑</kbd><span>Gas</span></div>
+        <div class="control-item"><kbd class="control-key">↓</kbd><span>Brake</span></div>
+        <div class="control-item"><kbd class="control-key">Space</kbd><span>Boost</span></div>
+        <div class="control-item"><kbd class="control-key">P</kbd><span>Pause</span></div>
+      </div>
+
+      <div class="touch-controls" id="touch-controls" aria-label="Touch controls">
+        <div class="touch-cluster">
+          <button type="button" class="touch-btn" id="touch-left" aria-label="Steer left"><i data-lucide="arrow-left" style="width:1.2rem;height:1.2rem;"></i></button>
+          <button type="button" class="touch-btn" id="touch-right" aria-label="Steer right"><i data-lucide="arrow-right" style="width:1.2rem;height:1.2rem;"></i></button>
+        </div>
+        <div class="touch-cluster">
+          <button type="button" class="touch-btn" id="touch-brake" aria-label="Brake">BRAKE</button>
+          <button type="button" class="touch-btn boost" id="touch-boost" aria-label="Nitro boost">BOOST</button>
+          <button type="button" class="touch-btn" id="touch-gas" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div class="overlay-panel active" id="start-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+        <div class="overlay-content">
+          <h1 class="overlay-title" id="start-title">Apex Circuit</h1>
+          <p class="overlay-subtitle">Weave through highway traffic, collect energy cells, and push your top speed.</p>
+          <div class="score-display" id="high-score-display">0</div>
+          <p class="score-label">High Score</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="start-btn">
+              <i data-lucide="play" style="width:1.1rem;height:1.1rem;"></i>
+              Start Race
+            </button>
+            <button type="button" class="btn btn-ghost" id="how-to-btn">How to Play</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Play Overlay -->
+      <div class="overlay-panel" id="howto-overlay" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+        <div class="overlay-content" style="max-width:520px;">
+          <h1 class="overlay-title" id="howto-title">How to Play</h1>
+          <div class="howto-list">
+            <div class="howto-row">
+              <div class="howto-icon"><i data-lucide="flag" style="width:1.25rem;height:1.25rem;"></i></div>
+              <div>
+                <h3>Objective</h3>
+                <p>Dodge oncoming highway traffic, collect fuel, nitro bolts, stars, and repair hearts to survive and set a high score.</p>
+              </div>
+            </div>
+            <div class="howto-row">
+              <div class="howto-icon"><i data-lucide="gamepad-2" style="width:1.25rem;height:1.25rem;"></i></div>
+              <div>
+                <h3>Controls</h3>
+                <ul>
+                  <li><strong>← / →</strong> or <strong>A / D</strong>: Switch lanes</li>
+                  <li><strong>↑ / W</strong>: Accelerate &nbsp;|&nbsp; <strong>↓ / S</strong>: Brake</li>
+                  <li><strong>Space</strong>: Nitro Boost &nbsp;|&nbsp; <strong>P</strong>: Pause</li>
+                </ul>
+              </div>
+            </div>
+            <div class="howto-row">
+              <div class="howto-icon"><i data-lucide="zap" style="width:1.25rem;height:1.25rem;"></i></div>
+              <div>
+                <h3>Pro Tips</h3>
+                <ul>
+                  <li>Near-misses at high speed award <strong>+100</strong> bonus points.</li>
+                  <li>Nitro boost recharges automatically when released.</li>
+                  <li>Touch controls appear automatically on mobile screens.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="howto-start-btn">Start Race</button>
+            <button type="button" class="btn btn-ghost" id="howto-back-btn">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay-panel" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="overlay-content" style="max-width:380px;">
+          <h2 class="overlay-title" id="pause-title">Race Paused</h2>
+          <p class="overlay-subtitle">Take a breather before jumping back into traffic.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="resume-btn">
+              <i data-lucide="play" style="width:1.1rem;height:1.1rem;"></i>
+              Resume
+            </button>
+            <button type="button" class="btn btn-ghost" id="pause-restart-btn">Restart</button>
+            <button type="button" class="btn btn-ghost" id="pause-menu-btn">Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay-panel" id="gameover-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+        <div class="overlay-content">
+          <h1 class="overlay-title" id="gameover-title" style="color:var(--color-error);">Race Over</h1>
+          <p class="overlay-subtitle">You ran out of lives. Ready for another run?</p>
+          <div class="score-display" id="final-score-display">0</div>
+          <p class="score-label">Final Score</p>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-card-label">Best</div>
+              <div class="summary-card-val" id="best-score-display">0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Distance</div>
+              <div class="summary-card-val" id="final-distance-display">0m</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Top Speed</div>
+              <div class="summary-card-val" id="final-speed-display">0 km/h</div>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="restart-btn">
+              <i data-lucide="rotate-ccw" style="width:1.1rem;height:1.1rem;"></i>
+              Play Again
+            </button>
+            <button type="button" class="btn btn-ghost" id="menu-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Drawer -->
+    <div class="settings-backdrop" id="settings-backdrop"></div>
+    <aside class="settings-panel" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <h2 class="settings-title" id="settings-title">Settings</h2>
+        <button type="button" class="settings-close" id="settings-close" aria-label="Close settings">
+          <i data-lucide="x" style="width:1.25rem;height:1.25rem;"></i>
+        </button>
+      </div>
+      <div class="settings-body">
+        <div class="setting-group">
+          <label class="setting-label" for="theme-select">Theme</label>
+          <p class="setting-description">Choose any of the 20 Inovix themes</p>
+          <select class="select" id="theme-select" aria-label="Select theme"></select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Sound &amp; Engine Audio</label>
+          <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <button type="button" class="toggle active" id="sound-toggle" aria-label="Toggle sound effects" role="switch" aria-checked="true"></button>
+            <span style="font-size:var(--text-sm);color:var(--color-text-secondary);">Enable Audio</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="music-volume">Music Volume</label>
+          <div class="slider-container">
+            <input type="range" class="slider" id="music-volume" min="0" max="100" value="40">
+            <span class="slider-value" id="music-volume-value">40%</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="sfx-volume">SFX Volume</label>
+          <div class="slider-container">
+            <input type="range" class="slider" id="sfx-volume" min="0" max="100" value="70">
+            <span class="slider-value" id="sfx-volume-value">70%</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="difficulty-select">Difficulty</label>
+          <select class="select" id="difficulty-select" aria-label="Select difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+            <option value="expert">Expert</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Reduced Motion</label>
+          <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <button type="button" class="toggle" id="reduced-motion-toggle" aria-label="Toggle reduced motion" role="switch" aria-checked="false"></button>
+            <span style="font-size:var(--text-sm);color:var(--color-text-secondary);">Minimize shake &amp; particles</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Show FPS</label>
+          <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <button type="button" class="toggle" id="fps-toggle" aria-label="Toggle FPS counter" role="switch" aria-checked="false"></button>
+            <span style="font-size:var(--text-sm);color:var(--color-text-secondary);">Display FPS counter</span>
+          </div>
+        </div>
+
+        <div class="setting-group" style="margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--color-border);">
+          <button type="button" class="btn btn-ghost" id="reset-settings-btn" style="width:100%;">
+            <i data-lucide="rotate-ccw" style="width:1rem;height:1rem;"></i>
+            Reset to Defaults
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 20-Theme Inovix Themer ===== */
+      var THEMES = [
+        {id:'inovix-light',name:'Inovix Light',cat:'light',bg:'#F8FAFD',pri:'#03182D',acc:'#0961BB'},
+        {id:'github-light',name:'GitHub Light',cat:'light',bg:'#F6F8FA',pri:'#0969DA',acc:'#1A7F37'},
+        {id:'solarized-light',name:'Solarized Light',cat:'light',bg:'#FDF6E3',pri:'#268BD2',acc:'#2AA198'},
+        {id:'inovix-dark',name:'Inovix Dark',cat:'dark',bg:'#010D1C',pri:'#79B6F4',acc:'#22D3EE'},
+        {id:'inovix-original',name:'Inovix Original',cat:'dark',bg:'#050A1C',pri:'#3B82F6',acc:'#22D3EE'},
+        {id:'github-dark',name:'GitHub Dark',cat:'dark',bg:'#090C10',pri:'#58A6FF',acc:'#3FB950'},
+        {id:'dracula',name:'Dracula',cat:'dark',bg:'#1E1F29',pri:'#BD93F9',acc:'#FF79C6'},
+        {id:'monokai',name:'Monokai Pro',cat:'dark',bg:'#1E1F1A',pri:'#A6E22E',acc:'#F92672'},
+        {id:'one-dark',name:'One Dark',cat:'dark',bg:'#1E222A',pri:'#61AFEF',acc:'#C678DD'},
+        {id:'tokyo-night',name:'Tokyo Night',cat:'dark',bg:'#13141C',pri:'#7AA2F7',acc:'#BB9AF7'},
+        {id:'catppuccin-mocha',name:'Catppuccin',cat:'dark',bg:'#141420',pri:'#CBA6F7',acc:'#F5C2E7'},
+        {id:'nord',name:'Nord',cat:'dark',bg:'#242933',pri:'#88C0D0',acc:'#81A1C1'},
+        {id:'gruvbox-dark',name:'Gruvbox',cat:'dark',bg:'#1D2021',pri:'#FABD2F',acc:'#FE8019'},
+        {id:'solarized-dark',name:'Solarized Dark',cat:'dark',bg:'#001E26',pri:'#268BD2',acc:'#2AA198'},
+        {id:'matrix',name:'Matrix',cat:'dark',bg:'#010602',pri:'#00FF41',acc:'#39FF14'},
+        {id:'cyberpunk',name:'Cyberpunk Neon',cat:'dark',bg:'#080116',pri:'#FF007F',acc:'#00F0FF'},
+        {id:'synthwave',name:'Synthwave 84',cat:'dark',bg:'#191224',pri:'#FF7EDB',acc:'#36F9F6'},
+        {id:'emerald-neon',name:'Emerald Neon',cat:'dark',bg:'#020D0A',pri:'#10B981',acc:'#34D399'},
+        {id:'crimson-noir',name:'Crimson Noir',cat:'dark',bg:'#0A0306',pri:'#F43F5E',acc:'#FB7185'},
+        {id:'rose-pine',name:'Rosé Pine',cat:'dark',bg:'#12101B',pri:'#EBBCBA',acc:'#C4A7E7'}
+      ];
+      var LIGHT_IDS = {'inovix-light': 1, 'github-light': 1, 'solarized-light': 1};
+
+      var ttBtn = document.getElementById('tt');
+      var ttMenu = document.getElementById('tt-menu');
+      var ttSw = document.getElementById('tt-swatch');
+      var ttLbl = document.getElementById('tt-label');
+      var themeSelect = document.getElementById('theme-select');
+
+      function normTheme(id) {
+        for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return id;
+        return 'inovix-light';
+      }
+      function getThemeObj(id) {
+        id = normTheme(id);
+        for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+        return THEMES[0];
+      }
+      function swBg(t) {
+        return 'linear-gradient(135deg,' + t.bg + ' 0%,' + t.bg + ' 45%,' + t.pri + ' 46%,' + t.acc + ' 100%)';
+      }
+
+      var themePalette = {};
+      function refreshThemePalette() {
+        var cs = getComputedStyle(document.documentElement);
+        function gv(k, fb) {
+          var v = cs.getPropertyValue(k).trim();
+          return v || fb;
+        }
+        themePalette = {
+          base: gv('--color-surface-base', '#F8FAFD'),
+          raised: gv('--color-surface-raised', '#FFFFFF'),
+          sunken: gv('--color-surface-sunken', '#EFF3F8'),
+          textPrimary: gv('--color-text-primary', '#03182D'),
+          textSecondary: gv('--color-text-secondary', '#354A5F'),
+          textTertiary: gv('--color-text-tertiary', '#4F6277'),
+          accent: gv('--color-accent', '#0961BB'),
+          accentSoft: gv('--color-accent-soft', '#E4F0FF'),
+          border: gv('--color-border', '#DBE2E9'),
+          borderStrong: gv('--color-border-strong', '#AEB9C4'),
+          brandStrong: gv('--color-brand-strong', '#010D1C'),
+          error: gv('--color-error', '#B02A2D'),
+          success: gv('--color-success', '#156F41'),
+          warning: gv('--color-warning', '#E6AC3D'),
+          info: gv('--color-info', '#006C97'),
+          c1: gv('--chart-1', '#0961BB'),
+          c2: gv('--chart-2', '#E6AC3D'),
+          c3: gv('--chart-3', '#22D3EE'),
+          c4: gv('--chart-4', '#B02A2D'),
+          c6: gv('--chart-6', '#B55D92'),
+          c7: gv('--chart-7', '#E8D34F'),
+          c10: gv('--chart-10', '#156F41')
+        };
+      }
+
+      function populateThemeSelect() {
+        if (!themeSelect) return;
+        themeSelect.innerHTML = THEMES.map(function (t) {
+          return '<option value="' + t.id + '">' + t.name + ' (' + t.cat + ')</option>';
+        }).join('');
+      }
+
+      function renderThemeMenu(activeId) {
+        if (!ttMenu) return;
+        var lights = THEMES.filter(function (t) { return t.cat === 'light'; });
+        var darks = THEMES.filter(function (t) { return t.cat === 'dark'; });
+        function groupHtml(title, items) {
+          return '<div class="theme-cat"><span>' + title + '</span><span>' + items.length + '</span></div>' +
+            items.map(function (t) {
+              var sel = t.id === activeId;
+              return '<button type="button" class="theme-opt" role="option" data-theme-id="' + t.id + '" aria-selected="' + sel + '">' +
+                '<span class="tsw" style="background:' + swBg(t) + '"></span>' +
+                '<span class="tname">' + t.name + '</span>' +
+                '<svg class="tchk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+                '</button>';
+            }).join('');
+        }
+        ttMenu.innerHTML = groupHtml('Light Themes', lights) + groupHtml('Dark Themes', darks);
+        ttMenu.querySelectorAll('.theme-opt').forEach(function (opt) {
+          opt.addEventListener('click', function (e) {
+            e.stopPropagation();
+            applyTheme(opt.getAttribute('data-theme-id'), true);
+            closeThemeMenu();
+          });
+        });
+      }
+
+      function applyTheme(id, persist) {
+        id = normTheme(id);
+        var t = getThemeObj(id);
+        document.documentElement.dataset.theme = t.id;
+        document.documentElement.dataset.colorScheme = LIGHT_IDS[t.id] ? 'light' : 'dark';
+        if (persist) {
+          try { localStorage.setItem('ix-theme', t.id); } catch (e) {}
+        }
+        if (ttSw) ttSw.style.background = swBg(t);
+        if (ttLbl) ttLbl.textContent = t.name;
+        if (themeSelect) themeSelect.value = t.id;
+        renderThemeMenu(t.id);
+        refreshThemePalette();
+      }
+
+      function openThemeMenu() {
+        if (!ttMenu || !ttBtn) return;
+        ttMenu.classList.add('open');
+        ttBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeThemeMenu() {
+        if (!ttMenu || !ttBtn) return;
+        ttMenu.classList.remove('open');
+        ttBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (ttBtn) {
+        ttBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (ttMenu.classList.contains('open')) closeThemeMenu();
+          else openThemeMenu();
+        });
+      }
+      document.addEventListener('click', function (e) {
+        if (ttMenu && ttMenu.classList.contains('open') && !e.target.closest('#theme-dd')) {
+          closeThemeMenu();
+        }
+      });
+
+      /* ===== Game Engine (Pure HTML5 Canvas 2D) ===== */
+      var canvas = document.getElementById('game-canvas');
+      var ctx = canvas.getContext('2d');
+      var wrapper = document.getElementById('canvas-wrapper');
+
+      var GAME_STATE = { MENU: 'menu', PLAYING: 'playing', PAUSED: 'paused', GAME_OVER: 'gameover', HOWTO: 'howto' };
+      var currentState = GAME_STATE.MENU;
+
+      var score = 0;
+      var highScore = 0;
+      try { highScore = parseInt(localStorage.getItem('racingHighScore') || '0', 10) || 0; } catch (e) {}
+      var distance = 0;
+      var lives = 3;
+      var speed = 0;
+      var maxSpeed = 0;
+      var gameSpeed = 5;
+      var boost = 100;
+      var screenShake = 0;
+      var invulnTimer = 0;
+
+      var viewW = 800;
+      var viewH = 600;
+
+      var road = {
+        x: 0,
+        width: 340,
+        laneCount: 3,
+        laneWidth: 113,
+        lanes: [],
+        markingsOffset: 0,
+        sideObjects: []
+      };
+
+      var playerCar = {
+        x: 0,
+        y: 0,
+        width: 48,
+        height: 86,
+        targetX: 0,
+        lane: 1,
+        tilt: 0
+      };
+
+      var traffic = [];
+      var collectibles = [];
+      var particles = [];
+      var floatingTexts = [];
+
+      var difficultySettings = {
+        easy:   { trafficSpeed: 0.72, spawnInterval: 1.35, speedIncrease: 0.16, maxTraffic: 5 },
+        normal: { trafficSpeed: 1.00, spawnInterval: 0.95, speedIncrease: 0.24, maxTraffic: 7 },
+        hard:   { trafficSpeed: 1.28, spawnInterval: 0.68, speedIncrease: 0.34, maxTraffic: 9 },
+        expert: { trafficSpeed: 1.55, spawnInterval: 0.48, speedIncrease: 0.45, maxTraffic: 11 }
+      };
+
+      var settings = {
+        soundEnabled: true,
+        musicVolume: 40,
+        sfxVolume: 70,
+        difficulty: 'normal',
+        reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        showFPS: false
+      };
+
+      var keys = { up: false, down: false, boost: false };
+      var spawnTimer = 0;
+      var collectibleTimer = 0;
+
+      /* ===== Web Audio API (Engine, SFX, Procedural Music) ===== */
+      var audioCtx = null;
+      var engineOsc = null;
+      var engineGain = null;
+      var musicTimer = null;
+      var musicStep = 0;
+
+      function initAudio() {
+        if (audioCtx) return;
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+          engineGain = audioCtx.createGain();
+          engineGain.gain.value = 0;
+          engineGain.connect(audioCtx.destination);
+        } catch (e) {}
+      }
+
+      function resumeAudio() {
+        initAudio();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+
+      function startEngineSound() {
+        if (!settings.soundEnabled) return;
+        resumeAudio();
+        if (!audioCtx || engineOsc) return;
+        try {
+          engineOsc = audioCtx.createOscillator();
+          var filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 260;
+          engineOsc.type = 'sawtooth';
+          engineOsc.frequency.value = 55;
+          engineOsc.connect(filter);
+          filter.connect(engineGain);
+          engineOsc.start();
+          startMusicLoop();
+        } catch (e) {}
+      }
+
+      function stopEngineSound() {
+        if (engineOsc) {
+          try { engineOsc.stop(); } catch (e) {}
+          engineOsc = null;
+        }
+        if (engineGain && audioCtx) {
+          engineGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+        }
+        stopMusicLoop();
+      }
+
+      function updateEngineSound() {
+        if (!engineOsc || !engineGain || !audioCtx || !settings.soundEnabled) return;
+        var freq = 52 + (speed / 30) * 140 + (keys.boost && boost > 0 ? 35 : 0);
+        var vol = (0.02 + (speed / 30) * 0.10) * (settings.sfxVolume / 100);
+        engineOsc.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.06);
+        engineGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.06);
+      }
+
+      function startMusicLoop() {
+        stopMusicLoop();
+        if (!settings.soundEnabled || settings.musicVolume <= 0) return;
+        var notes = [110, 110, 146.83, 130.81, 110, 110, 164.81, 146.83];
+        musicTimer = setInterval(function () {
+          if (!audioCtx || !settings.soundEnabled || settings.musicVolume <= 0 || currentState !== GAME_STATE.PLAYING) return;
+          try {
+            var osc = audioCtx.createOscillator();
+            var g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = notes[musicStep % notes.length];
+            musicStep++;
+            var v = (settings.musicVolume / 100) * 0.08;
+            g.gain.setValueAtTime(v, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.18);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.2);
+          } catch (e) {}
+        }, 210);
+      }
+
+      function stopMusicLoop() {
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      function playSound(type) {
+        if (!settings.soundEnabled) return;
+        resumeAudio();
+        if (!audioCtx) return;
+        try {
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          var vol = (settings.sfxVolume / 100) * 0.22;
+          if (vol <= 0.001) return;
+          var now = audioCtx.currentTime;
+          g.gain.setValueAtTime(vol, now);
+
+          if (type === 'lane') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(520, now + 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else if (type === 'collect') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(580, now);
+            osc.frequency.exponentialRampToValueAtTime(1160, now + 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.19);
+          } else if (type === 'life') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(660, now + 0.08);
+            osc.frequency.setValueAtTime(880, now + 0.16);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now);
+            osc.stop(now + 0.29);
+          } else if (type === 'crash') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.exponentialRampToValueAtTime(42, now + 0.32);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.start(now);
+            osc.stop(now + 0.37);
+          }
+        } catch (e) {}
+      }
+
+      /* ===== Resize & Layout ===== */
+      function resizeCanvas() {
+        var rect = wrapper.getBoundingClientRect();
+        viewW = Math.max(300, Math.floor(rect.width));
+        viewH = Math.max(320, Math.floor(rect.height));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = viewW * dpr;
+        canvas.height = viewH * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        road.width = Math.min(400, Math.max(240, viewW * 0.72));
+        road.x = (viewW - road.width) / 2;
+        road.laneWidth = road.width / road.laneCount;
+        road.lanes = [];
+        for (var i = 0; i < road.laneCount; i++) {
+          road.lanes.push(road.x + i * road.laneWidth + road.laneWidth / 2);
+        }
+
+        playerCar.width = Math.min(52, road.laneWidth * 0.46);
+        playerCar.height = playerCar.width * 1.78;
+        playerCar.y = viewH - Math.max(115, playerCar.height + 36);
+        playerCar.targetX = road.lanes[playerCar.lane];
+        if (playerCar.x === 0) playerCar.x = playerCar.targetX;
+      }
+
+      function initSideObjects() {
+        road.sideObjects = [];
+        for (var i = 0; i < 14; i++) {
+          road.sideObjects.push(makeSideObject(Math.random() * viewH));
+        }
+      }
+
+      function makeSideObject(yPos) {
+        var onLeft = Math.random() < 0.5;
+        var margin = 28 + Math.random() * 70;
+        var xPos = onLeft ? road.x - margin : road.x + road.width + margin;
+        return {
+          x: xPos,
+          y: yPos,
+          type: Math.floor(Math.random() * 3), // 0: tree, 1: light pole, 2: pylon
+          scale: 0.8 + Math.random() * 0.5
+        };
+      }
+
+      /* ===== Helpers ===== */
+      function roundRectPath(x, y, w, h, r) {
+        r = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function addParticles(x, y, color, count) {
+        if (settings.reducedMotion) count = Math.min(count, 4);
+        for (var i = 0; i < count; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var sp = 1.5 + Math.random() * 4.5;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            size: 3 + Math.random() * 5,
+            color: color,
+            life: 0.5 + Math.random() * 0.35,
+            maxLife: 0.85
+          });
+        }
+      }
+
+      function addFloatingText(x, y, text, color) {
+        floatingTexts.push({ x: x, y: y, text: text, color: color, life: 1.0 });
+      }
+
+      function formatDistance(d) {
+        if (d < 1000) return Math.floor(d) + 'm';
+        return (d / 1000).toFixed(2) + 'km';
+      }
+
+      function updateHUD() {
+        document.getElementById('score-display').textContent = Math.floor(score).toLocaleString();
+        document.getElementById('distance-display').textContent = formatDistance(distance);
+        document.getElementById('speed-display').textContent = Math.floor(speed * 10) + ' km/h';
+        document.getElementById('lives-display').textContent = lives;
+      }
+
+      /* ===== Spawning ===== */
+      function spawnTraffic() {
+        var diff = difficultySettings[settings.difficulty];
+        if (traffic.length >= diff.maxTraffic) return;
+
+        var lane = Math.floor(Math.random() * road.laneCount);
+        // Prevent impossible walls: check if other lanes already have cars near top
+        var blockedNearTop = 0;
+        for (var i = 0; i < traffic.length; i++) {
+          if (traffic[i].y < 140) {
+            if (traffic[i].lane === lane) return;
+            blockedNearTop++;
+          }
+        }
+        if (blockedNearTop >= road.laneCount - 1) return;
+
+        var colors = [themePalette.c4, themePalette.c2, themePalette.c3, themePalette.c6, themePalette.c7, themePalette.c10];
+        var w = playerCar.width * (0.92 + Math.random() * 0.14);
+        var h = playerCar.height * (0.92 + Math.random() * 0.25);
+        traffic.push({
+          lane: lane,
+          x: road.lanes[lane],
+          y: -h - 20,
+          width: w,
+          height: h,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedMult: 0.72 + Math.random() * 0.42,
+          passed: false
+        });
+      }
+
+      function spawnCollectible() {
+        if (collectibles.length >= 3) return;
+        var lane = Math.floor(Math.random() * road.laneCount);
+        var roll = Math.random();
+        var type;
+        if (roll < 0.35) type = { kind: 'fuel', label: '+500 FUEL', color: themePalette.info, pts: 500 };
+        else if (roll < 0.65) type = { kind: 'boost', label: '+35% BOOST', color: themePalette.warning, pts: 300 };
+        else if (roll < 0.88) type = { kind: 'score', label: '+250 STAR', color: themePalette.accent, pts: 250 };
+        else type = { kind: 'life', label: '+1 LIFE', color: themePalette.success, pts: 800 };
+
+        collectibles.push({
+          x: road.lanes[lane],
+          y: -30,
+          radius: 15,
+          type: type,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      /* ===== Game Flow ===== */
+      function showOverlay(id) {
+        document.querySelectorAll('.overlay-panel').forEach(function (el) { el.classList.remove('active'); });
+        if (id) document.getElementById(id).classList.add('active');
+      }
+
+      function startGame() {
+        score = 0;
+        distance = 0;
+        lives = 3;
+        speed = 6;
+        maxSpeed = 6;
+        gameSpeed = 5;
+        boost = 100;
+        screenShake = 0;
+        invulnTimer = 0;
+        traffic.length = 0;
+        collectibles.length = 0;
+        particles.length = 0;
+        floatingTexts.length = 0;
+        playerCar.lane = 1;
+        playerCar.x = road.lanes[1];
+        playerCar.targetX = playerCar.x;
+        playerCar.tilt = 0;
+        spawnTimer = 0.4;
+        collectibleTimer = 2.0;
+
+        currentState = GAME_STATE.PLAYING;
+        updateHUD();
+        showOverlay(null);
+        startEngineSound();
+      }
+
+      function pauseGame() {
+        if (currentState === GAME_STATE.PLAYING) {
+          currentState = GAME_STATE.PAUSED;
+          showOverlay('pause-overlay');
+          stopEngineSound();
+        } else if (currentState === GAME_STATE.PAUSED) {
+          resumeGame();
+        }
+      }
+
+      function resumeGame() {
+        if (currentState === GAME_STATE.PAUSED) {
+          currentState = GAME_STATE.PLAYING;
+          showOverlay(null);
+          startEngineSound();
+        }
+      }
+
+      function backToMenu() {
+        currentState = GAME_STATE.MENU;
+        stopEngineSound();
+        document.getElementById('high-score-display').textContent = highScore.toLocaleString();
+        showOverlay('start-overlay');
+      }
+
+      function triggerGameOver() {
+        currentState = GAME_STATE.GAME_OVER;
+        stopEngineSound();
+        if (score > highScore) {
+          highScore = Math.floor(score);
+          try { localStorage.setItem('racingHighScore', String(highScore)); } catch (e) {}
+        }
+        document.getElementById('final-score-display').textContent = Math.floor(score).toLocaleString();
+        document.getElementById('best-score-display').textContent = highScore.toLocaleString();
+        document.getElementById('final-distance-display').textContent = formatDistance(distance);
+        document.getElementById('final-speed-display').textContent = Math.floor(maxSpeed * 10) + ' km/h';
+        showOverlay('gameover-overlay');
+      }
+
+      function steer(dir) {
+        if (currentState !== GAME_STATE.PLAYING) return;
+        var next = playerCar.lane + dir;
+        if (next >= 0 && next < road.laneCount) {
+          playerCar.lane = next;
+          playerCar.targetX = road.lanes[next];
+          playerCar.tilt = dir * 0.14;
+          playSound('lane');
+        }
+      }
+
+      /* ===== Update Loop ===== */
+      function update(dt) {
+        if (currentState !== GAME_STATE.PLAYING) return;
+
+        var diff = difficultySettings[settings.difficulty];
+        var boosting = keys.boost && boost > 0 && speed > 1;
+
+        // Acceleration & braking
+        if (keys.up) {
+          speed += (boosting ? 18 : 9) * dt;
+        } else if (keys.down) {
+          speed -= 22 * dt;
+        } else {
+          speed += (7 - speed) * 0.45 * dt; // gentle cruise
+        }
+
+        if (boosting) {
+          boost = Math.max(0, boost - 28 * dt);
+        } else {
+          boost = Math.min(100, boost + 11 * dt);
+        }
+
+        var maxBase = 16 + gameSpeed * 0.45;
+        var cap = boosting ? maxBase * 1.55 : maxBase;
+        speed = Math.max(2.5, Math.min(cap, speed));
+        if (speed > maxSpeed) maxSpeed = speed;
+
+        gameSpeed = Math.min(24, gameSpeed + diff.speedIncrease * dt);
+
+        var worldScroll = (speed * 26 + gameSpeed * 12) * dt;
+        distance += worldScroll * 0.18;
+        score += worldScroll * 0.25;
+
+        // Road & side objects scroll
+        road.markingsOffset = (road.markingsOffset + worldScroll) % 72;
+        for (var i = 0; i < road.sideObjects.length; i++) {
+          var obj = road.sideObjects[i];
+          obj.y += worldScroll * 0.92;
+          if (obj.y > viewH + 60) {
+            var rep = makeSideObject(-60 - Math.random() * 100);
+            obj.x = rep.x;
+            obj.y = rep.y;
+            obj.type = rep.type;
+          }
+        }
+
+        // Player car smooth steering
+        playerCar.x += (playerCar.targetX - playerCar.x) * Math.min(1, dt * 14);
+        playerCar.tilt *= Math.pow(0.05, dt);
+        if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
+        if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
+
+        // Spawning
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnTraffic();
+          spawnTimer = diff.spawnInterval * (0.75 + Math.random() * 0.5);
+        }
+
+        collectibleTimer -= dt;
+        if (collectibleTimer <= 0) {
+          spawnCollectible();
+          collectibleTimer = 2.8 + Math.random() * 2.5;
+        }
+
+        // Traffic update & collisions
+        for (var j = traffic.length - 1; j >= 0; j--) {
+          var car = traffic[j];
+          car.y += (worldScroll * 0.65) + (110 * diff.trafficSpeed * car.speedMult * dt);
+
+          // Near miss check
+          if (!car.passed && car.y > playerCar.y + playerCar.height * 0.4 && Math.abs(car.x - playerCar.x) < road.laneWidth * 1.15) {
+            car.passed = true;
+            if (speed > 10) {
+              score += 100;
+              addFloatingText(playerCar.x, playerCar.y - 45, '+100 NEAR MISS', themePalette.warning);
+            }
+          }
+
+          // Collision check
+          if (invulnTimer <= 0 &&
+              Math.abs(car.x - playerCar.x) < (car.width + playerCar.width) * 0.42 &&
+              Math.abs(car.y - playerCar.y) < (car.height + playerCar.height) * 0.42) {
+            lives--;
+            invulnTimer = 1.35;
+            if (!settings.reducedMotion) screenShake = 11;
+            speed = Math.max(3, speed * 0.55);
+            playSound('crash');
+            addParticles(playerCar.x, playerCar.y, themePalette.error, 22);
+            addFloatingText(playerCar.x, playerCar.y - 40, '-1 LIFE', themePalette.error);
+            traffic.splice(j, 1);
+            updateHUD();
+            if (lives <= 0) {
+              triggerGameOver();
+              return;
+            }
+            continue;
+          }
+
+          if (car.y > viewH + car.height) {
+            traffic.splice(j, 1);
+          }
+        }
+
+        // Collectibles update
+        for (var k = collectibles.length - 1; k >= 0; k--) {
+          var col = collectibles[k];
+          col.y += worldScroll * 0.78;
+          col.phase += dt * 4;
+
+          var dx = col.x - playerCar.x;
+          var dy = col.y - playerCar.y;
+          if (Math.hypot(dx, dy) < (playerCar.width * 0.5 + col.radius)) {
+            score += col.type.pts;
+            if (col.type.kind === 'boost') boost = Math.min(100, boost + 35);
+            if (col.type.kind === 'life') lives = Math.min(5, lives + 1);
+            playSound(col.type.kind === 'life' ? 'life' : 'collect');
+            addParticles(col.x, col.y, col.type.color, 14);
+            addFloatingText(col.x, col.y - 20, col.type.label, col.type.color);
+            collectibles.splice(k, 1);
+            continue;
+          }
+
+          if (col.y > viewH + 40) {
+            collectibles.splice(k, 1);
+          }
+        }
+
+        // Particles & floating texts
+        for (var p = particles.length - 1; p >= 0; p--) {
+          var pt = particles[p];
+          pt.life -= dt;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          if (pt.life <= 0) particles.splice(p, 1);
+        }
+        for (var f = floatingTexts.length - 1; f >= 0; f--) {
+          var ft = floatingTexts[f];
+          ft.life -= dt;
+          ft.y -= 36 * dt;
+          if (ft.life <= 0) floatingTexts.splice(f, 1);
+        }
+
+        updateEngineSound();
+        updateHUD();
+      }
+
+      /* ===== Render Loop ===== */
+      function drawCarShape(x, y, w, h, bodyColor, isPlayer, tilt) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (tilt) ctx.rotate(tilt);
+
+        // Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.28)';
+        ctx.beginPath();
+        ctx.ellipse(0, 6, w * 0.55, h * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wheels
+        ctx.fillStyle = '#181B20';
+        var ww = w * 0.16;
+        var wh = h * 0.22;
+        roundRectPath(-w / 2 - ww * 0.5, -h * 0.32, ww, wh, 3); ctx.fill();
+        roundRectPath(w / 2 - ww * 0.5, -h * 0.32, ww, wh, 3); ctx.fill();
+        roundRectPath(-w / 2 - ww * 0.5, h * 0.14, ww, wh, 3); ctx.fill();
+        roundRectPath(w / 2 - ww * 0.5, h * 0.14, ww, wh, 3); ctx.fill();
+
+        // Body
+        ctx.fillStyle = bodyColor;
+        ctx.strokeStyle = themePalette.borderStrong;
+        ctx.lineWidth = 1.5;
+        roundRectPath(-w / 2, -h / 2, w, h, w * 0.22);
+        ctx.fill();
+        ctx.stroke();
+
+        // Windshield & Roof
+        ctx.fillStyle = themePalette.base;
+        roundRectPath(-w * 0.34, -h * 0.24, w * 0.68, h * 0.22, 4);
+        ctx.fill();
+        roundRectPath(-w * 0.30, h * 0.08, w * 0.60, h * 0.14, 3);
+        ctx.fill();
+
+        if (isPlayer) {
+          // Racing stripe
+          ctx.fillStyle = themePalette.accent;
+          ctx.fillRect(-w * 0.08, -h * 0.46, w * 0.16, h * 0.20);
+
+          // Headlight beams in dark themes
+          if (document.documentElement.dataset.colorScheme === 'dark') {
+            var grad = ctx.createLinearGradient(0, -h / 2, 0, -h / 2 - 110);
+            grad.addColorStop(0, 'rgba(255, 244, 190, 0.24)');
+            grad.addColorStop(1, 'rgba(255, 244, 190, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(-w * 0.35, -h / 2);
+            ctx.lineTo(-w * 0.85, -h / 2 - 110);
+            ctx.lineTo(w * 0.85, -h / 2 - 110);
+            ctx.lineTo(w * 0.35, -h / 2);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Headlights
+          ctx.fillStyle = themePalette.warning;
+          ctx.fillRect(-w * 0.38, -h / 2 + 2, w * 0.2, 5);
+          ctx.fillRect(w * 0.18, -h / 2 + 2, w * 0.2, 5);
+
+          // Brake lights
+          ctx.fillStyle = keys.down ? '#FF3B30' : themePalette.error;
+          ctx.fillRect(-w * 0.38, h / 2 - 7, w * 0.22, 5);
+          ctx.fillRect(w * 0.16, h / 2 - 7, w * 0.22, 5);
+
+          // Boost flames
+          if (keys.boost && boost > 0 && currentState === GAME_STATE.PLAYING) {
+            var flameH = 14 + Math.random() * 18;
+            ctx.fillStyle = themePalette.warning;
+            ctx.beginPath();
+            ctx.moveTo(-w * 0.22, h / 2);
+            ctx.lineTo(0, h / 2 + flameH);
+            ctx.lineTo(w * 0.22, h / 2);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else {
+          // Traffic headlights
+          ctx.fillStyle = themePalette.warning;
+          ctx.fillRect(-w * 0.36, h / 2 - 6, w * 0.2, 4);
+          ctx.fillRect(w * 0.16, h / 2 - 6, w * 0.2, 4);
+        }
+
+        ctx.restore();
+      }
+
+      function render(fpsVal) {
+        ctx.save();
+        if (screenShake > 0) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        }
+
+        // Background
+        ctx.fillStyle = themePalette.base;
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        // Side objects
+        for (var s = 0; s < road.sideObjects.length; s++) {
+          var obj = road.sideObjects[s];
+          ctx.save();
+          ctx.translate(obj.x, obj.y);
+          ctx.scale(obj.scale, obj.scale);
+          if (obj.type === 0) {
+            ctx.fillStyle = themePalette.borderStrong;
+            ctx.fillRect(-3, 8, 6, 14);
+            ctx.fillStyle = themePalette.success;
+            ctx.beginPath();
+            ctx.arc(0, 0, 15, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (obj.type === 1) {
+            ctx.fillStyle = themePalette.borderStrong;
+            ctx.fillRect(-2, -16, 4, 32);
+            ctx.fillStyle = themePalette.warning;
+            ctx.beginPath();
+            ctx.arc(0, -16, 5, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = themePalette.raised;
+            ctx.strokeStyle = themePalette.border;
+            ctx.lineWidth = 1.5;
+            roundRectPath(-14, -10, 28, 20, 4);
+            ctx.fill();
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Road surface
+        ctx.fillStyle = themePalette.sunken;
+        ctx.fillRect(road.x, 0, road.width, viewH);
+
+        // Road shoulders
+        ctx.strokeStyle = themePalette.borderStrong;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(road.x, 0); ctx.lineTo(road.x, viewH);
+        ctx.moveTo(road.x + road.width, 0); ctx.lineTo(road.x + road.width, viewH);
+        ctx.stroke();
+
+        // Dashed lane dividers
+        ctx.save();
+        ctx.strokeStyle = themePalette.accent;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([36, 36]);
+        ctx.lineDashOffset = -road.markingsOffset;
+        for (var l = 1; l < road.laneCount; l++) {
+          var lx = road.x + l * road.laneWidth;
+          ctx.beginPath();
+          ctx.moveTo(lx, -72);
+          ctx.lineTo(lx, viewH + 72);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Collectibles
+        for (var c = 0; c < collectibles.length; c++) {
+          var col = collectibles[c];
+          var pulse = 1 + Math.sin(col.phase) * 0.12;
+          ctx.save();
+          ctx.translate(col.x, col.y);
+          ctx.scale(pulse, pulse);
+          ctx.fillStyle = col.type.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, col.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = themePalette.raised;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = themePalette.raised;
+          ctx.font = '700 12px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          var sym = col.type.kind === 'fuel' ? 'F' : col.type.kind === 'boost' ? '⚡' : col.type.kind === 'life' ? '♥' : '★';
+          ctx.fillText(sym, 0, 1);
+          ctx.restore();
+        }
+
+        // Traffic
+        for (var t = 0; t < traffic.length; t++) {
+          var car = traffic[t];
+          drawCarShape(car.x, car.y, car.width, car.height, car.color, false, 0);
+        }
+
+        // Player Car (blink when invulnerable)
+        if (invulnTimer <= 0 || Math.floor(invulnTimer * 12) % 2 === 0) {
+          drawCarShape(playerCar.x, playerCar.y, playerCar.width, playerCar.height, themePalette.raised, true, playerCar.tilt);
+        }
+
+        // Particles
+        for (var p = 0; p < particles.length; p++) {
+          var pt = particles[p];
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Floating Texts
+        ctx.font = '700 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        for (var f = 0; f < floatingTexts.length; f++) {
+          var ft = floatingTexts[f];
+          ctx.globalAlpha = Math.max(0, ft.life);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+        }
+        ctx.globalAlpha = 1;
+
+        // Boost Meter on Canvas
+        var mw = Math.min(160, viewW * 0.34);
+        var mh = 10;
+        var mx = viewW - mw - 16;
+        var my = 18;
+        ctx.fillStyle = themePalette.sunken;
+        ctx.strokeStyle = themePalette.border;
+        ctx.lineWidth = 1;
+        roundRectPath(mx, my, mw, mh, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = boost > 25 ? themePalette.accent : themePalette.warning;
+        roundRectPath(mx + 2, my + 2, Math.max(0, (mw - 4) * (boost / 100)), mh - 4, 4);
+        ctx.fill();
+
+        ctx.fillStyle = themePalette.textSecondary;
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('NITRO ' + Math.floor(boost) + '%', mx + mw, my + mh + 15);
+
+        // FPS Counter
+        if (settings.showFPS) {
+          ctx.fillStyle = themePalette.textTertiary;
+          ctx.font = '600 12px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(Math.round(fpsVal) + ' FPS', 14, 24);
+        }
+
+        ctx.restore();
+      }
+
+      /* ===== Main Loop ===== */
+      var lastTime = performance.now();
+      var fpsSmooth = 60;
+      function loop(now) {
+        var dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        if (dt > 0) fpsSmooth = fpsSmooth * 0.9 + (1 / dt) * 0.1;
+        update(dt);
+        render(fpsSmooth);
+        requestAnimationFrame(loop);
+      }
+
+      /* ===== Input Handlers ===== */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeThemeMenu();
+          closeSettings();
+          if (currentState === GAME_STATE.PAUSED) resumeGame();
+          return;
+        }
+        if (e.key === 'p' || e.key === 'P') {
+          if (currentState === GAME_STATE.PLAYING || currentState === GAME_STATE.PAUSED) pauseGame();
+          return;
+        }
+        if (currentState !== GAME_STATE.PLAYING) return;
+
+        if (!e.repeat) {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') steer(-1);
+          if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') steer(1);
+        }
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { keys.up = true; e.preventDefault(); }
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { keys.down = true; e.preventDefault(); }
+        if (e.key === ' ') { keys.boost = true; e.preventDefault(); }
+      });
+
+      document.addEventListener('keyup', function (e) {
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
+        if (e.key === ' ') keys.boost = false;
+      });
+
+      // Touch buttons
+      function bindHold(id, prop) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('pointerdown', function (e) { e.preventDefault(); keys[prop] = true; });
+        el.addEventListener('pointerup', function () { keys[prop] = false; });
+        el.addEventListener('pointerleave', function () { keys[prop] = false; });
+        el.addEventListener('pointercancel', function () { keys[prop] = false; });
+      }
+      document.getElementById('touch-left').addEventListener('pointerdown', function (e) { e.preventDefault(); steer(-1); });
+      document.getElementById('touch-right').addEventListener('pointerdown', function (e) { e.preventDefault(); steer(1); });
+      bindHold('touch-gas', 'up');
+      bindHold('touch-brake', 'down');
+      bindHold('touch-boost', 'boost');
+
+      /* ===== Settings UI ===== */
+      var settingsPanel = document.getElementById('settings-panel');
+      var settingsBackdrop = document.getElementById('settings-backdrop');
+      function openSettings() {
+        settingsPanel.classList.add('open');
+        settingsBackdrop.classList.add('open');
+      }
+      function closeSettings() {
+        settingsPanel.classList.remove('open');
+        settingsBackdrop.classList.remove('open');
+      }
+      function saveSettings() {
+        try { localStorage.setItem('racingSettings', JSON.stringify(settings)); } catch (e) {}
+      }
+      function syncSettingsUI() {
+        var st = document.getElementById('sound-toggle');
+        st.classList.toggle('active', settings.soundEnabled);
+        st.setAttribute('aria-checked', String(settings.soundEnabled));
+        document.getElementById('music-volume').value = settings.musicVolume;
+        document.getElementById('music-volume-value').textContent = settings.musicVolume + '%';
+        document.getElementById('sfx-volume').value = settings.sfxVolume;
+        document.getElementById('sfx-volume-value').textContent = settings.sfxVolume + '%';
+        document.getElementById('difficulty-select').value = settings.difficulty;
+        var rm = document.getElementById('reduced-motion-toggle');
+        rm.classList.toggle('active', settings.reducedMotion);
+        rm.setAttribute('aria-checked', String(settings.reducedMotion));
+        var fp = document.getElementById('fps-toggle');
+        fp.classList.toggle('active', settings.showFPS);
+        fp.setAttribute('aria-checked', String(settings.showFPS));
+      }
+
+      /* ===== Wiring Buttons & Init ===== */
+      document.getElementById('start-btn').addEventListener('click', startGame);
+      document.getElementById('how-to-btn').addEventListener('click', function () {
+        currentState = GAME_STATE.HOWTO;
+        showOverlay('howto-overlay');
+      });
+      document.getElementById('howto-start-btn').addEventListener('click', startGame);
+      document.getElementById('howto-back-btn').addEventListener('click', backToMenu);
+      document.getElementById('restart-btn').addEventListener('click', startGame);
+      document.getElementById('menu-btn').addEventListener('click', backToMenu);
+      document.getElementById('resume-btn').addEventListener('click', resumeGame);
+      document.getElementById('pause-restart-btn').addEventListener('click', startGame);
+      document.getElementById('pause-menu-btn').addEventListener('click', backToMenu);
+      document.getElementById('pause-btn').addEventListener('click', function () {
+        if (currentState === GAME_STATE.PLAYING || currentState === GAME_STATE.PAUSED) pauseGame();
+      });
+
+      document.getElementById('settings-btn').addEventListener('click', openSettings);
+      document.getElementById('settings-close').addEventListener('click', closeSettings);
+      settingsBackdrop.addEventListener('click', closeSettings);
+
+      themeSelect.addEventListener('change', function (e) { applyTheme(e.target.value, true); });
+      document.getElementById('sound-toggle').addEventListener('click', function () {
+        settings.soundEnabled = !settings.soundEnabled;
+        if (!settings.soundEnabled) stopEngineSound();
+        else if (currentState === GAME_STATE.PLAYING) startEngineSound();
+        syncSettingsUI();
+        saveSettings();
+      });
+      document.getElementById('music-volume').addEventListener('input', function (e) {
+        settings.musicVolume = parseInt(e.target.value, 10);
+        document.getElementById('music-volume-value').textContent = settings.musicVolume + '%';
+        if (settings.musicVolume > 0 && currentState === GAME_STATE.PLAYING && !musicTimer) startMusicLoop();
+        saveSettings();
+      });
+      document.getElementById('sfx-volume').addEventListener('input', function (e) {
+        settings.sfxVolume = parseInt(e.target.value, 10);
+        document.getElementById('sfx-volume-value').textContent = settings.sfxVolume + '%';
+        saveSettings();
+      });
+      document.getElementById('difficulty-select').addEventListener('change', function (e) {
+        settings.difficulty = e.target.value;
+        saveSettings();
+      });
+      document.getElementById('reduced-motion-toggle').addEventListener('click', function () {
+        settings.reducedMotion = !settings.reducedMotion;
+        syncSettingsUI();
+        saveSettings();
+      });
+      document.getElementById('fps-toggle').addEventListener('click', function () {
+        settings.showFPS = !settings.showFPS;
+        syncSettingsUI();
+        saveSettings();
+      });
+      document.getElementById('reset-settings-btn').addEventListener('click', function () {
+        settings = { soundEnabled: true, musicVolume: 40, sfxVolume: 70, difficulty: 'normal', reducedMotion: false, showFPS: false };
+        applyTheme('inovix-light', true);
+        syncSettingsUI();
+        saveSettings();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      // Boot
+      try {
+        var savedSet = localStorage.getItem('racingSettings');
+        if (savedSet) settings = Object.assign(settings, JSON.parse(savedSet));
+      } catch (e) {}
+
+      populateThemeSelect();
+      applyTheme(document.documentElement.dataset.theme || 'inovix-light', false);
+      syncSettingsUI();
+      document.getElementById('high-score-display').textContent = highScore.toLocaleString();
+      resizeCanvas();
+      initSideObjects();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

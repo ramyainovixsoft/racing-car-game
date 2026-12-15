@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Racing Car Game - Test</title>
+  <script>p5.disableFriendlyErrors = true;</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+</head>
+<body>
+  <div id="canvas-wrapper"></div>
+  <script>
+    console.log('Script loaded');
+    function setup() {
+      console.log('Setup called');
+      createCanvas(400, 400).parent('canvas-wrapper');
+    }
+    function draw() {
+      background(30);
+      fill(255);
+      text('Test: ' + frameCount, 50, 50);
+    }
+  </script>
+</body>
+</html>
