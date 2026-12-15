@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: racing-car-game
-    env: static
-    rootDir: racing-car-game
-    buildCommand: "npm install && npm run build"
-    publishDir: .
