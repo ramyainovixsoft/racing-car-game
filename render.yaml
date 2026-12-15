@@ -3,5 +3,5 @@ services:
     name: racing-car-game
     env: static
     rootDir: racing-car-game
-    buildCommand: ""
+    buildCommand: "npm install && npm run build"
     publishDir: .
