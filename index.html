@@ -514,6 +514,178 @@
       letter-spacing: 0.1em;
     }
 
+    /* Level select cards (design-system card + badge patterns, token-only) */
+    .level-select {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      text-align: left;
+    }
+    .level-card {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+    }
+    .level-card:hover:not(:disabled) {
+      border-color: var(--color-border-focus);
+    }
+    .level-card:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus-glow);
+    }
+    .level-card.selected {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-focus-glow);
+    }
+    .level-card:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      align-self: flex-start;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      color: var(--color-accent);
+      background: var(--color-accent-soft);
+      border: 1px solid var(--color-border);
+    }
+    .level-card.locked .level-badge {
+      color: var(--color-text-tertiary);
+      background: var(--color-surface-sunken);
+    }
+    .level-name {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      font-family: var(--font-display);
+      margin-top: var(--space-1);
+    }
+    .level-meta {
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .level-locked-msg {
+      font-size: var(--text-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    /* Finish progress (design-system bar pattern, token-only) */
+    .progress-wrap {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-3);
+      z-index: var(--z-raised);
+      width: min(220px, 38vw);
+      background: var(--color-surface-overlay);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-3);
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+    }
+    .progress-bar {
+      height: 0.6rem;
+      width: 100%;
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--color-accent), var(--color-info));
+      transition: width var(--duration-normal) var(--ease-standard);
+    }
+    .progress-label {
+      display: block;
+      margin-top: var(--space-1);
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .wallet-row {
+      display: flex;
+      gap: var(--space-4);
+      margin-top: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-variant-numeric: tabular-nums;
+      color: var(--color-text-primary);
+    }
+    .wallet-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    .wallet-item svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+    .health-bar {
+      display: flex;
+      gap: var(--space-1);
+      margin-top: var(--space-2);
+    }
+    .health-seg {
+      flex: 1;
+      height: 0.5rem;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border);
+    }
+    .health-seg.filled {
+      background: var(--color-success);
+      border-color: var(--color-success);
+    }
+    .health-bar.low .health-seg.filled {
+      background: var(--color-warning);
+      border-color: var(--color-warning);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      #level-display {
+        max-width: 8rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 680px) {
+      .level-select { grid-template-columns: 1fr; }
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -849,6 +1021,10 @@
       </a>
 
       <div class="game-stats" role="region" aria-label="Game Statistics">
+        <div class="stat-item" title="Level">
+          <span class="stat-label">Level</span>
+          <span class="stat-value" id="level-display">1 · Apex Circuit</span>
+        </div>
         <div class="stat-item" title="Score">
           <span class="stat-label">Score</span>
           <span class="stat-value accent" id="score-display">0</span>
@@ -888,6 +1064,24 @@
     <main id="canvas-wrapper" role="main" aria-label="Racing game canvas">
       <canvas id="game-canvas"></canvas>
 
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-bar" role="progressbar" aria-label="Progress to finish line" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="finish-progress">
+          <div class="progress-fill" id="finish-progress-fill"></div>
+        </div>
+        <span class="progress-label" id="finish-progress-label">0m / 2.00km</span>
+        <div class="wallet-row">
+          <span class="wallet-item" title="Coins"><i data-lucide="coins" style="width:0.9rem;height:0.9rem;"></i><span id="coins-display">0</span></span>
+          <span class="wallet-item" title="Keys (3 keys = +1 health)"><i data-lucide="key" style="width:0.9rem;height:0.9rem;"></i><span id="keys-display">0</span></span>
+        </div>
+        <div class="health-bar" id="health-bar" role="img" aria-label="Health">
+          <span class="health-seg filled"></span>
+          <span class="health-seg filled"></span>
+          <span class="health-seg filled"></span>
+          <span class="health-seg"></span>
+          <span class="health-seg"></span>
+        </div>
+      </div>
+
       <div class="controls-hint" role="region" aria-label="Keyboard controls">
         <div class="control-item"><kbd class="control-key">←</kbd><kbd class="control-key">→</kbd><span>Steer</span></div>
         <div class="control-item"><kbd class="control-key">↑</kbd><span>Gas</span></div>
@@ -915,6 +1109,7 @@
           <p class="overlay-subtitle">Weave through highway traffic, collect energy cells, and push your top speed.</p>
           <div class="score-display" id="high-score-display">0</div>
           <p class="score-label">High Score</p>
+          <div class="level-select" id="level-select" role="group" aria-label="Select level"></div>
           <div class="btn-group">
             <button type="button" class="btn btn-primary" id="start-btn">
               <i data-lucide="play" style="width:1.1rem;height:1.1rem;"></i>
@@ -934,7 +1129,7 @@
               <div class="howto-icon"><i data-lucide="flag" style="width:1.25rem;height:1.25rem;"></i></div>
               <div>
                 <h3>Objective</h3>
-                <p>Dodge oncoming highway traffic, collect fuel, nitro bolts, stars, and repair hearts to survive and set a high score.</p>
+                <p>Dodge oncoming highway traffic, collect coins, keys, mystery boxes and bonus points, grab health to survive, and reach the finish line.</p>
               </div>
             </div>
             <div class="howto-row">
@@ -955,6 +1150,8 @@
                 <ul>
                   <li>Near-misses at high speed award <strong>+100</strong> bonus points.</li>
                   <li>Nitro boost recharges automatically when released.</li>
+                  <li>Every <strong>3 keys</strong> grants <strong>+1 health</strong> (or +1500 points at full health). Coins and keys carry over between runs.</li>
+                  <li><strong>Mystery boxes</strong> award random rewards: points, boost, coins, a key, or health.</li>
                   <li>Touch controls appear automatically on mobile screens.</li>
                 </ul>
               </div>
@@ -971,7 +1168,7 @@
       <div class="overlay-panel" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
         <div class="overlay-content" style="max-width:380px;">
           <h2 class="overlay-title" id="pause-title">Race Paused</h2>
-          <p class="overlay-subtitle">Take a breather before jumping back into traffic.</p>
+          <p class="overlay-subtitle" id="pause-subtitle">Take a breather before jumping back into traffic.</p>
           <div class="btn-group">
             <button type="button" class="btn btn-primary" id="resume-btn">
               <i data-lucide="play" style="width:1.1rem;height:1.1rem;"></i>
@@ -1007,9 +1204,44 @@
           <div class="btn-group">
             <button type="button" class="btn btn-primary" id="restart-btn">
               <i data-lucide="rotate-ccw" style="width:1.1rem;height:1.1rem;"></i>
-              Play Again
+              Retry Level
             </button>
             <button type="button" class="btn btn-ghost" id="menu-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div class="overlay-panel" id="levelcomplete-overlay" role="dialog" aria-modal="true" aria-labelledby="levelcomplete-title">
+        <div class="overlay-content">
+          <h1 class="overlay-title" id="levelcomplete-title" style="color:var(--color-success);">Level Complete</h1>
+          <p class="overlay-subtitle" id="lc-subtitle">You reached the finish line!</p>
+          <div class="score-display" id="lc-score-display">0</div>
+          <p class="score-label">Final Score</p>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-card-label">Best</div>
+              <div class="summary-card-val" id="lc-best-display">0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Distance</div>
+              <div class="summary-card-val" id="lc-distance-display">0m</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-label">Top Speed</div>
+              <div class="summary-card-val" id="lc-speed-display">0 km/h</div>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="next-level-btn">
+              <i data-lucide="flag" style="width:1.1rem;height:1.1rem;"></i>
+              Next Level
+            </button>
+            <button type="button" class="btn btn-ghost" id="lc-replay-btn">
+              <i data-lucide="rotate-ccw" style="width:1.1rem;height:1.1rem;"></i>
+              Replay Level
+            </button>
+            <button type="button" class="btn btn-ghost" id="lc-menu-btn">Main Menu</button>
           </div>
         </div>
       </div>
@@ -1089,6 +1321,7 @@
         </div>
       </div>
     </aside>
+    <div class="visually-hidden" id="live-announcer" aria-live="polite" role="status"></div>
   </div>
 
   <script>
@@ -1248,12 +1481,116 @@
       var ctx = canvas.getContext('2d');
       var wrapper = document.getElementById('canvas-wrapper');
 
-      var GAME_STATE = { MENU: 'menu', PLAYING: 'playing', PAUSED: 'paused', GAME_OVER: 'gameover', HOWTO: 'howto' };
+      var GAME_STATE = { MENU: 'menu', PLAYING: 'playing', PAUSED: 'paused', GAME_OVER: 'gameover', LEVEL_COMPLETE: 'levelcomplete', HOWTO: 'howto' };
       var currentState = GAME_STATE.MENU;
 
       var score = 0;
       var highScore = 0;
       try { highScore = parseInt(localStorage.getItem('racingHighScore') || '0', 10) || 0; } catch (e) {}
+
+      var progress = { unlockedLevel: 1, completed: {}, bestScore: {} };
+
+      function loadProgress() {
+        try {
+          var saved = localStorage.getItem('racingProgress');
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+              progress.unlockedLevel = parsed.unlockedLevel || 1;
+              progress.completed = parsed.completed || {};
+              progress.bestScore = parsed.bestScore || {};
+            }
+          } else if (highScore > 0) {
+            progress.bestScore[1] = highScore;
+            saveProgress();
+          }
+        } catch (e) {}
+        if (progress.bestScore[1] > highScore) highScore = progress.bestScore[1];
+      }
+
+      function saveProgress() {
+        try { localStorage.setItem('racingProgress', JSON.stringify(progress)); } catch (e) {}
+      }
+
+      function recordBestScore() {
+        var finalScore = Math.floor(score);
+        if (finalScore > (progress.bestScore[currentLevelId] || 0)) {
+          progress.bestScore[currentLevelId] = finalScore;
+        }
+        if (currentLevelId === 1) {
+          highScore = progress.bestScore[1] || 0;
+          try { localStorage.setItem('racingHighScore', String(highScore)); } catch (e) {}
+        }
+        saveProgress();
+      }
+
+      var wallet = { coins: 0, keys: 0 };
+
+      function loadWallet() {
+        try {
+          var saved = localStorage.getItem('racingWallet');
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+              wallet.coins = parsed.coins || 0;
+              wallet.keys = parsed.keys || 0;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveWallet() {
+        try { localStorage.setItem('racingWallet', JSON.stringify(wallet)); } catch (e) {}
+      }
+
+      function addKey(x, y) {
+        wallet.keys++;
+        if (wallet.keys >= 3) {
+          wallet.keys -= 3;
+          if (lives < 5) {
+            lives = Math.min(5, lives + 1);
+            addFloatingText(x, y - 38, '3 KEYS: +1 HEALTH', themePalette.success);
+          } else {
+            score += 1500;
+            addFloatingText(x, y - 38, '3 KEYS: +1500', themePalette.c10);
+          }
+        }
+        saveWallet();
+      }
+
+      function applyMysteryReward(x, y) {
+        var roll = Math.random();
+        var txt;
+        var col = themePalette.c6;
+        if (roll < 0.30) {
+          score += 1000;
+          txt = 'MYSTERY: +1000';
+        } else if (roll < 0.50) {
+          boost = Math.min(100, boost + 50);
+          txt = 'MYSTERY: +50% BOOST';
+          col = themePalette.warning;
+        } else if (roll < 0.65) {
+          wallet.coins += 5;
+          txt = 'MYSTERY: +5 COINS';
+          col = themePalette.c7;
+        } else if (roll < 0.80) {
+          txt = 'MYSTERY: +1 KEY';
+          col = themePalette.c10;
+          addFloatingText(x, y - 38, txt, col);
+          addKey(x, y);
+          return;
+        } else if (lives < 5) {
+          lives = Math.min(5, lives + 1);
+          txt = 'MYSTERY: +1 HEALTH';
+          col = themePalette.success;
+        } else {
+          score += 1500;
+          txt = 'MYSTERY: +1500';
+        }
+        addFloatingText(x, y - 38, txt, col);
+        saveWallet();
+      }
+
       var distance = 0;
       var lives = 3;
       var speed = 0;
@@ -1266,10 +1603,158 @@
       var viewW = 800;
       var viewH = 600;
 
+      var LEVELS = [
+        {
+          id: 1,
+          name: 'Apex Circuit',
+          laneCount: 3,
+          defaultLane: 1,
+          finishDistance: 2000,
+          startSpeed: 6,
+          startGameSpeed: 5,
+          startingLives: 3,
+          startBoost: 100,
+          initialSpawnDelay: 0.4,
+          initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.00,
+          spawnInterval: 0.95,
+          speedIncrease: 0.24,
+          maxTraffic: 7,
+          checkpoints: [],
+          laneChangerChance: 0,
+          roadblockChance: 0
+        },
+        {
+          id: 2,
+          name: 'Neon Overpass',
+          laneCount: 4,
+          defaultLane: 2,
+          finishDistance: 15000,
+          startSpeed: 7,
+          startGameSpeed: 7,
+          startingLives: 3,
+          startBoost: 100,
+          initialSpawnDelay: 0.5,
+          initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.18,
+          spawnInterval: 0.78,
+          speedIncrease: 0.30,
+          maxTraffic: 9,
+          checkpoints: [1000, 2000],
+          laneChangerChance: 0.35,
+          roadblockChance: 0.18
+        },
+        {
+          id: 3, name: 'Harbor Run', laneCount: 4, defaultLane: 2, finishDistance: 17500,
+          startSpeed: 7, startGameSpeed: 7, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.24, spawnInterval: 0.74, speedIncrease: 0.33, maxTraffic: 9,
+          checkpoints: [6000, 12000], laneChangerChance: 0.38, roadblockChance: 0.20
+        },
+        {
+          id: 4, name: 'Canyon Rush', laneCount: 3, defaultLane: 1, finishDistance: 20000,
+          startSpeed: 7, startGameSpeed: 8, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.30, spawnInterval: 0.70, speedIncrease: 0.36, maxTraffic: 10,
+          checkpoints: [6500, 13500], laneChangerChance: 0.42, roadblockChance: 0.22
+        },
+        {
+          id: 5, name: 'Aurora Belt', laneCount: 5, defaultLane: 2, finishDistance: 22500,
+          startSpeed: 8, startGameSpeed: 8, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.36, spawnInterval: 0.68, speedIncrease: 0.39, maxTraffic: 11,
+          checkpoints: [7500, 15000], laneChangerChance: 0.45, roadblockChance: 0.24
+        },
+        {
+          id: 6, name: 'Dune Storm', laneCount: 4, defaultLane: 2, finishDistance: 25000,
+          startSpeed: 8, startGameSpeed: 8, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.42, spawnInterval: 0.65, speedIncrease: 0.42, maxTraffic: 11,
+          checkpoints: [8500, 17000], laneChangerChance: 0.47, roadblockChance: 0.25
+        },
+        {
+          id: 7, name: 'Glacier Pass', laneCount: 3, defaultLane: 1, finishDistance: 27500,
+          startSpeed: 8, startGameSpeed: 9, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.48, spawnInterval: 0.62, speedIncrease: 0.45, maxTraffic: 12,
+          checkpoints: [9000, 18500], laneChangerChance: 0.50, roadblockChance: 0.27
+        },
+        {
+          id: 8, name: 'Solar Flare', laneCount: 5, defaultLane: 2, finishDistance: 30000,
+          startSpeed: 8, startGameSpeed: 9, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.54, spawnInterval: 0.60, speedIncrease: 0.48, maxTraffic: 12,
+          checkpoints: [10000, 20000], laneChangerChance: 0.52, roadblockChance: 0.28
+        },
+        {
+          id: 9, name: 'Umbra Trail', laneCount: 4, defaultLane: 2, finishDistance: 32500,
+          startSpeed: 9, startGameSpeed: 9, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.58, spawnInterval: 0.58, speedIncrease: 0.50, maxTraffic: 12,
+          checkpoints: [11000, 22000], laneChangerChance: 0.53, roadblockChance: 0.29
+        },
+        {
+          id: 10, name: 'Zenith Loop', laneCount: 5, defaultLane: 2, finishDistance: 35000,
+          startSpeed: 9, startGameSpeed: 10, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.62, spawnInterval: 0.56, speedIncrease: 0.52, maxTraffic: 13,
+          checkpoints: [12000, 23500], laneChangerChance: 0.54, roadblockChance: 0.30
+        },
+        {
+          id: 11, name: 'Onyx Ridge', laneCount: 4, defaultLane: 2, finishDistance: 37500,
+          startSpeed: 9, startGameSpeed: 10, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.66, spawnInterval: 0.54, speedIncrease: 0.54, maxTraffic: 13,
+          checkpoints: [12500, 25000], laneChangerChance: 0.55, roadblockChance: 0.31
+        },
+        {
+          id: 12, name: 'Apex Finale', laneCount: 5, defaultLane: 2, finishDistance: 40000,
+          startSpeed: 9, startGameSpeed: 10, startingLives: 3, startBoost: 100,
+          initialSpawnDelay: 0.5, initialCollectibleDelay: 2.0,
+          trafficSpeed: 1.70, spawnInterval: 0.52, speedIncrease: 0.56, maxTraffic: 13,
+          checkpoints: [13500, 27000], laneChangerChance: 0.58, roadblockChance: 0.33
+        }
+      ];
+
+      var DIFFICULTY_MULTIPLIERS = {
+        easy:   { trafficSpeed: 0.72, spawnInterval: 1.42, speedIncrease: 0.67, maxTraffic: 0.71 },
+        normal: { trafficSpeed: 1.00, spawnInterval: 1.00, speedIncrease: 1.00, maxTraffic: 1.00 },
+        hard:   { trafficSpeed: 1.28, spawnInterval: 0.72, speedIncrease: 1.42, maxTraffic: 1.29 },
+        expert: { trafficSpeed: 1.55, spawnInterval: 0.51, speedIncrease: 1.88, maxTraffic: 1.57 }
+      };
+
+      var currentLevelId = 1;
+      var currentLevel = LEVELS[0];
+      var selectedLevelId = 1;
+
+      function getLevelById(levelId) {
+        for (var i = 0; i < LEVELS.length; i++) {
+          if (LEVELS[i].id === levelId) return LEVELS[i];
+        }
+        return currentLevel;
+      }
+
+      function getTuning() {
+        var m = DIFFICULTY_MULTIPLIERS[settings.difficulty] || DIFFICULTY_MULTIPLIERS.normal;
+        return {
+          trafficSpeed: currentLevel.trafficSpeed * m.trafficSpeed,
+          spawnInterval: currentLevel.spawnInterval * m.spawnInterval,
+          speedIncrease: currentLevel.speedIncrease * m.speedIncrease,
+          maxTraffic: Math.max(1, Math.round(currentLevel.maxTraffic * m.maxTraffic))
+        };
+      }
+
+      function getNextLevel() {
+        for (var i = 0; i < LEVELS.length; i++) {
+          if (LEVELS[i].id === currentLevelId + 1) return LEVELS[i];
+        }
+        return null;
+      }
+
       var road = {
         x: 0,
         width: 340,
-        laneCount: 3,
+        laneCount: LEVELS[0].laneCount,
         laneWidth: 113,
         lanes: [],
         markingsOffset: 0,
@@ -1291,13 +1776,6 @@
       var particles = [];
       var floatingTexts = [];
 
-      var difficultySettings = {
-        easy:   { trafficSpeed: 0.72, spawnInterval: 1.35, speedIncrease: 0.16, maxTraffic: 5 },
-        normal: { trafficSpeed: 1.00, spawnInterval: 0.95, speedIncrease: 0.24, maxTraffic: 7 },
-        hard:   { trafficSpeed: 1.28, spawnInterval: 0.68, speedIncrease: 0.34, maxTraffic: 9 },
-        expert: { trafficSpeed: 1.55, spawnInterval: 0.48, speedIncrease: 0.45, maxTraffic: 11 }
-      };
-
       var settings = {
         soundEnabled: true,
         musicVolume: 40,
@@ -1310,6 +1788,7 @@
       var keys = { up: false, down: false, boost: false };
       var spawnTimer = 0;
       var collectibleTimer = 0;
+      var checkpointsHit = {};
 
       /* ===== Web Audio API (Engine, SFX, Procedural Music) ===== */
       var audioCtx = null;
@@ -1452,15 +1931,8 @@
       }
 
       /* ===== Resize & Layout ===== */
-      function resizeCanvas() {
-        var rect = wrapper.getBoundingClientRect();
-        viewW = Math.max(300, Math.floor(rect.width));
-        viewH = Math.max(320, Math.floor(rect.height));
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = viewW * dpr;
-        canvas.height = viewH * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+      function computeLanes() {
+        road.laneCount = currentLevel.laneCount;
         road.width = Math.min(400, Math.max(240, viewW * 0.72));
         road.x = (viewW - road.width) / 2;
         road.laneWidth = road.width / road.laneCount;
@@ -1472,8 +1944,21 @@
         playerCar.width = Math.min(52, road.laneWidth * 0.46);
         playerCar.height = playerCar.width * 1.78;
         playerCar.y = viewH - Math.max(115, playerCar.height + 36);
+        if (playerCar.lane < 0 || playerCar.lane >= road.laneCount) playerCar.lane = currentLevel.defaultLane;
         playerCar.targetX = road.lanes[playerCar.lane];
         if (playerCar.x === 0) playerCar.x = playerCar.targetX;
+      }
+
+      function resizeCanvas() {
+        var rect = wrapper.getBoundingClientRect();
+        viewW = Math.max(300, Math.floor(rect.width));
+        viewH = Math.max(320, Math.floor(rect.height));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = viewW * dpr;
+        canvas.height = viewH * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        computeLanes();
       }
 
       function initSideObjects() {
@@ -1543,11 +2028,71 @@
         document.getElementById('distance-display').textContent = formatDistance(distance);
         document.getElementById('speed-display').textContent = Math.floor(speed * 10) + ' km/h';
         document.getElementById('lives-display').textContent = lives;
+        document.getElementById('coins-display').textContent = wallet.coins.toLocaleString();
+        document.getElementById('keys-display').textContent = wallet.keys;
+        var healthSegs = document.querySelectorAll('.health-seg');
+        for (var hi = 0; hi < healthSegs.length; hi++) {
+          healthSegs[hi].classList.toggle('filled', hi < lives);
+        }
+        document.getElementById('health-bar').classList.toggle('low', lives <= 1);
+        if (currentLevel.finishDistance !== null) {
+          var pct = Math.min(100, (distance / currentLevel.finishDistance) * 100);
+          document.getElementById('finish-progress-fill').style.width = pct + '%';
+          document.getElementById('finish-progress').setAttribute('aria-valuenow', String(Math.floor(pct)));
+          document.getElementById('finish-progress-label').textContent = formatDistance(distance) + ' / ' + formatDistance(currentLevel.finishDistance);
+        }
       }
 
       /* ===== Spawning ===== */
+      function updateLaneChanger(car, dt) {
+        if (car.laneChangeState === 1) {
+          car.telegraphTimer -= dt;
+          if (car.telegraphTimer <= 0) {
+            car.laneChangeState = 2;
+            car.moveTimer = 0.55;
+            car.lane = car.targetLane;
+          }
+          return;
+        }
+        if (car.laneChangeState === 2) {
+          car.moveTimer -= dt;
+          var targetX = road.lanes[car.targetLane];
+          car.x += (targetX - car.x) * Math.min(1, dt * 6);
+          if (car.moveTimer <= 0) {
+            car.x = targetX;
+            car.laneChangeState = 0;
+            car.laneChangeTimer = 2 + Math.random() * 2.5;
+          }
+          return;
+        }
+        if (!car.laneChangeTimer) return;
+        car.laneChangeTimer -= dt;
+        if (car.laneChangeTimer > 0) return;
+
+        var dir = Math.random() < 0.5 ? -1 : 1;
+        var target = car.lane + dir;
+        if (target < 0 || target >= road.laneCount) target = car.lane - dir;
+        var clear = target >= 0 && target < road.laneCount;
+        if (clear) {
+          for (var i = 0; i < traffic.length; i++) {
+            var other = traffic[i];
+            if (other !== car && other.lane === target && Math.abs(other.y - car.y) < car.height * 1.7) {
+              clear = false;
+              break;
+            }
+          }
+        }
+        if (!clear) {
+          car.laneChangeTimer = 0.8 + Math.random();
+          return;
+        }
+        car.targetLane = target;
+        car.laneChangeState = 1;
+        car.telegraphTimer = 0.45;
+      }
+
       function spawnTraffic() {
-        var diff = difficultySettings[settings.difficulty];
+        var diff = getTuning();
         if (traffic.length >= diff.maxTraffic) return;
 
         var lane = Math.floor(Math.random() * road.laneCount);
@@ -1561,6 +2106,23 @@
         }
         if (blockedNearTop >= road.laneCount - 1) return;
 
+        if (Math.random() < (currentLevel.roadblockChance || 0)) {
+          var blockW = playerCar.width * 0.95;
+          var blockH = playerCar.height * 0.4;
+          traffic.push({
+            lane: lane,
+            x: road.lanes[lane],
+            y: -blockH - 20,
+            width: blockW,
+            height: blockH,
+            color: themePalette.error,
+            speedMult: 0,
+            passed: false,
+            type: 'block'
+          });
+          return;
+        }
+
         var colors = [themePalette.c4, themePalette.c2, themePalette.c3, themePalette.c6, themePalette.c7, themePalette.c10];
         var w = playerCar.width * (0.92 + Math.random() * 0.14);
         var h = playerCar.height * (0.92 + Math.random() * 0.25);
@@ -1572,7 +2134,13 @@
           height: h,
           color: colors[Math.floor(Math.random() * colors.length)],
           speedMult: 0.72 + Math.random() * 0.42,
-          passed: false
+          passed: false,
+          type: 'car',
+          laneChangeTimer: Math.random() < (currentLevel.laneChangerChance || 0) ? 1.0 + Math.random() * 2.0 : 0,
+          laneChangeState: 0,
+          targetLane: lane,
+          telegraphTimer: 0,
+          moveTimer: 0
         });
       }
 
@@ -1581,10 +2149,14 @@
         var lane = Math.floor(Math.random() * road.laneCount);
         var roll = Math.random();
         var type;
-        if (roll < 0.35) type = { kind: 'fuel', label: '+500 FUEL', color: themePalette.info, pts: 500 };
-        else if (roll < 0.65) type = { kind: 'boost', label: '+35% BOOST', color: themePalette.warning, pts: 300 };
-        else if (roll < 0.88) type = { kind: 'score', label: '+250 STAR', color: themePalette.accent, pts: 250 };
-        else type = { kind: 'life', label: '+1 LIFE', color: themePalette.success, pts: 800 };
+        if (roll < 0.18) type = { kind: 'coin', label: '+1 COIN', color: themePalette.c7, pts: 10 };
+        else if (roll < 0.38) type = { kind: 'fuel', label: '+500 FUEL', color: themePalette.info, pts: 500 };
+        else if (roll < 0.56) type = { kind: 'boost', label: '+35% BOOST', color: themePalette.warning, pts: 300 };
+        else if (roll < 0.68) type = { kind: 'score', label: '+250 STAR', color: themePalette.accent, pts: 250 };
+        else if (roll < 0.76) type = { kind: 'bonus', label: '+1000 BONUS', color: themePalette.c3, pts: 1000 };
+        else if (roll < 0.84) type = { kind: 'mystery', label: 'MYSTERY BOX', color: themePalette.c6, pts: 0 };
+        else if (roll < 0.92) type = { kind: 'key', label: '+1 KEY', color: themePalette.c10, pts: 0 };
+        else type = { kind: 'life', label: '+1 HEALTH', color: themePalette.success, pts: 800 };
 
         collectibles.push({
           x: road.lanes[lane],
@@ -1601,29 +2173,36 @@
         if (id) document.getElementById(id).classList.add('active');
       }
 
-      function startGame() {
+      function startGame(levelId) {
+        var level = getLevelById(levelId);
+        currentLevel = level;
+        currentLevelId = level.id;
+        playerCar.lane = currentLevel.defaultLane;
+        computeLanes();
+
         score = 0;
         distance = 0;
-        lives = 3;
-        speed = 6;
-        maxSpeed = 6;
-        gameSpeed = 5;
-        boost = 100;
+        lives = currentLevel.startingLives;
+        speed = currentLevel.startSpeed;
+        maxSpeed = currentLevel.startSpeed;
+        gameSpeed = currentLevel.startGameSpeed;
+        boost = currentLevel.startBoost;
         screenShake = 0;
         invulnTimer = 0;
         traffic.length = 0;
         collectibles.length = 0;
         particles.length = 0;
         floatingTexts.length = 0;
-        playerCar.lane = 1;
-        playerCar.x = road.lanes[1];
+        checkpointsHit = {};
+        playerCar.x = road.lanes[playerCar.lane];
         playerCar.targetX = playerCar.x;
         playerCar.tilt = 0;
-        spawnTimer = 0.4;
-        collectibleTimer = 2.0;
+        spawnTimer = currentLevel.initialSpawnDelay;
+        collectibleTimer = currentLevel.initialCollectibleDelay;
 
         currentState = GAME_STATE.PLAYING;
         updateHUD();
+        syncLevelDisplay();
         showOverlay(null);
         startEngineSound();
       }
@@ -1631,6 +2210,7 @@
       function pauseGame() {
         if (currentState === GAME_STATE.PLAYING) {
           currentState = GAME_STATE.PAUSED;
+          document.getElementById('pause-subtitle').textContent = 'Level ' + currentLevelId + ' · ' + currentLevel.name + ' — take a breather before jumping back into traffic.';
           showOverlay('pause-overlay');
           stopEngineSound();
         } else if (currentState === GAME_STATE.PAUSED) {
@@ -1649,22 +2229,103 @@
       function backToMenu() {
         currentState = GAME_STATE.MENU;
         stopEngineSound();
-        document.getElementById('high-score-display').textContent = highScore.toLocaleString();
+        document.getElementById('high-score-display').textContent = (progress.bestScore[1] || highScore).toLocaleString();
+        renderLevelCards();
         showOverlay('start-overlay');
       }
 
       function triggerGameOver() {
         currentState = GAME_STATE.GAME_OVER;
         stopEngineSound();
-        if (score > highScore) {
-          highScore = Math.floor(score);
-          try { localStorage.setItem('racingHighScore', String(highScore)); } catch (e) {}
-        }
+        recordBestScore();
         document.getElementById('final-score-display').textContent = Math.floor(score).toLocaleString();
-        document.getElementById('best-score-display').textContent = highScore.toLocaleString();
+        document.getElementById('best-score-display').textContent = (progress.bestScore[currentLevelId] || 0).toLocaleString();
         document.getElementById('final-distance-display').textContent = formatDistance(distance);
         document.getElementById('final-speed-display').textContent = Math.floor(maxSpeed * 10) + ' km/h';
         showOverlay('gameover-overlay');
+      }
+
+      function triggerLevelComplete() {
+        currentState = GAME_STATE.LEVEL_COMPLETE;
+        stopEngineSound();
+        progress.completed[currentLevelId] = true;
+        var nextLevel = getNextLevel();
+        if (nextLevel && progress.unlockedLevel < nextLevel.id) {
+          progress.unlockedLevel = nextLevel.id;
+        }
+        recordBestScore();
+
+        document.getElementById('lc-score-display').textContent = Math.floor(score).toLocaleString();
+        document.getElementById('lc-best-display').textContent = (progress.bestScore[currentLevelId] || 0).toLocaleString();
+        document.getElementById('lc-distance-display').textContent = formatDistance(distance);
+        document.getElementById('lc-speed-display').textContent = Math.floor(maxSpeed * 10) + ' km/h';
+        document.getElementById('lc-subtitle').textContent = nextLevel
+          ? 'You reached the finish line. ' + nextLevel.name + ' is unlocked!'
+          : 'You reached the finish line!';
+        document.getElementById('next-level-btn').style.display = nextLevel ? '' : 'none';
+        announce(nextLevel ? 'Level complete. ' + nextLevel.name + ' unlocked.' : 'Level complete.');
+        showOverlay('levelcomplete-overlay');
+      }
+
+      function announce(message) {
+        document.getElementById('live-announcer').textContent = message;
+      }
+
+      function syncLevelDisplay() {
+        document.getElementById('level-display').textContent = currentLevelId + ' · ' + currentLevel.name;
+        document.getElementById('progress-wrap').style.display = currentLevel.finishDistance !== null ? '' : 'none';
+      }
+
+      function buildLevelCards() {
+        var container = document.getElementById('level-select');
+        if (!container) return;
+        var cardsHtml = '';
+        for (var i = 0; i < LEVELS.length; i++) {
+          var lvl = LEVELS[i];
+          cardsHtml += '<button type="button" class="level-card" id="level-card-' + lvl.id + '" aria-pressed="false">'
+            + '<span class="level-badge">Level ' + lvl.id + ' <i data-lucide="lock" class="level-lock-icon" style="width:0.8rem;height:0.8rem;"></i></span>'
+            + '<span class="level-name">' + lvl.name + '</span>'
+            + '<span class="level-meta">' + lvl.laneCount + ' lanes · ' + lvl.finishDistance + 'm finish</span>'
+            + '<span class="level-meta">Best: <span id="level' + lvl.id + '-best">0</span></span>'
+            + '<span class="level-locked-msg" id="level' + lvl.id + '-locked-msg">Finish Level ' + (lvl.id - 1) + ' to unlock</span>'
+            + '</button>';
+        }
+        container.innerHTML = cardsHtml;
+        for (var j = 0; j < LEVELS.length; j++) {
+          (function (levelId) {
+            document.getElementById('level-card-' + levelId).addEventListener('click', function () { selectLevel(levelId); });
+          })(LEVELS[j].id);
+        }
+      }
+
+      function renderLevelCards() {
+        if (selectedLevelId > progress.unlockedLevel) selectedLevelId = 1;
+        for (var i = 0; i < LEVELS.length; i++) {
+          var lvl = LEVELS[i];
+          var card = document.getElementById('level-card-' + lvl.id);
+          if (!card) continue;
+          var locked = lvl.id > progress.unlockedLevel;
+          var selected = selectedLevelId === lvl.id && !locked;
+          card.disabled = locked;
+          card.classList.toggle('locked', locked);
+          card.classList.toggle('selected', selected);
+          card.setAttribute('aria-pressed', String(selected));
+          var bestEl = document.getElementById('level' + lvl.id + '-best');
+          if (bestEl) {
+            var best = lvl.id === 1 ? (progress.bestScore[1] || highScore) : progress.bestScore[lvl.id];
+            bestEl.textContent = (best || 0).toLocaleString();
+          }
+          var lockMsg = document.getElementById('level' + lvl.id + '-locked-msg');
+          if (lockMsg) lockMsg.style.display = locked ? '' : 'none';
+          var lockIcon = card.querySelector('.level-lock-icon');
+          if (lockIcon) lockIcon.style.display = locked ? '' : 'none';
+        }
+      }
+
+      function selectLevel(levelId) {
+        if (levelId > progress.unlockedLevel) return;
+        selectedLevelId = levelId;
+        renderLevelCards();
       }
 
       function steer(dir) {
@@ -1682,7 +2343,7 @@
       function update(dt) {
         if (currentState !== GAME_STATE.PLAYING) return;
 
-        var diff = difficultySettings[settings.difficulty];
+        var diff = getTuning();
         var boosting = keys.boost && boost > 0 && speed > 1;
 
         // Acceleration & braking
@@ -1710,6 +2371,24 @@
         var worldScroll = (speed * 26 + gameSpeed * 12) * dt;
         distance += worldScroll * 0.18;
         score += worldScroll * 0.25;
+
+        if (currentLevel.finishDistance !== null && distance >= currentLevel.finishDistance) {
+          triggerLevelComplete();
+          return;
+        }
+
+        for (var cpI = 0; cpI < currentLevel.checkpoints.length; cpI++) {
+          var cpDist = currentLevel.checkpoints[cpI];
+          if (!checkpointsHit[cpDist] && distance >= cpDist) {
+            checkpointsHit[cpDist] = true;
+            score += 500;
+            boost = Math.min(100, boost + 25);
+            playSound('life');
+            addParticles(playerCar.x, playerCar.y - 30, themePalette.accent, 16);
+            addFloatingText(playerCar.x, playerCar.y - 55, 'CHECKPOINT +500', themePalette.accent);
+            updateHUD();
+          }
+        }
 
         // Road & side objects scroll
         road.markingsOffset = (road.markingsOffset + worldScroll) % 72;
@@ -1746,10 +2425,11 @@
         // Traffic update & collisions
         for (var j = traffic.length - 1; j >= 0; j--) {
           var car = traffic[j];
+          if (car.type === 'car') updateLaneChanger(car, dt);
           car.y += (worldScroll * 0.65) + (110 * diff.trafficSpeed * car.speedMult * dt);
 
           // Near miss check
-          if (!car.passed && car.y > playerCar.y + playerCar.height * 0.4 && Math.abs(car.x - playerCar.x) < road.laneWidth * 1.15) {
+          if (!car.passed && car.type !== 'block' && car.y > playerCar.y + playerCar.height * 0.4 && Math.abs(car.x - playerCar.x) < road.laneWidth * 1.15) {
             car.passed = true;
             if (speed > 10) {
               score += 100;
@@ -1793,6 +2473,9 @@
           if (Math.hypot(dx, dy) < (playerCar.width * 0.5 + col.radius)) {
             score += col.type.pts;
             if (col.type.kind === 'boost') boost = Math.min(100, boost + 35);
+            if (col.type.kind === 'coin') { wallet.coins++; saveWallet(); }
+            if (col.type.kind === 'key') addKey(col.x, col.y);
+            if (col.type.kind === 'mystery') applyMysteryReward(col.x, col.y);
             if (col.type.kind === 'life') lives = Math.min(5, lives + 1);
             playSound(col.type.kind === 'life' ? 'life' : 'collect');
             addParticles(col.x, col.y, col.type.color, 14);
@@ -1912,6 +2595,37 @@
         ctx.restore();
       }
 
+      function drawRoadblock(x, y, w, h) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        ctx.fillStyle = 'rgba(0,0,0,0.28)';
+        roundRectPath(-w / 2, -h / 2 + 4, w, h, 4);
+        ctx.fill();
+
+        ctx.fillStyle = themePalette.error;
+        roundRectPath(-w / 2, -h / 2, w, h, 4);
+        ctx.fill();
+        ctx.strokeStyle = themePalette.borderStrong;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.save();
+        roundRectPath(-w / 2, -h / 2, w, h, 4);
+        ctx.clip();
+        ctx.fillStyle = themePalette.raised;
+        for (var i = -2; i < 5; i++) {
+          ctx.save();
+          ctx.translate(i * w * 0.28, 0);
+          ctx.rotate(-0.6);
+          ctx.fillRect(-w * 0.08, -h, w * 0.16, h * 2);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        ctx.restore();
+      }
+
       function render(fpsVal) {
         ctx.save();
         if (screenShake > 0) {
@@ -1980,6 +2694,27 @@
         }
         ctx.restore();
 
+        // Checkpoint lines
+        for (var cp = 0; cp < currentLevel.checkpoints.length; cp++) {
+          var cpDist = currentLevel.checkpoints[cp];
+          if (checkpointsHit[cpDist]) continue;
+          var remaining = cpDist - distance;
+          if (remaining <= 0 || remaining > 160) continue;
+          var lineY = playerCar.y - remaining / 0.18;
+          if (lineY < -24 || lineY > viewH + 24) continue;
+          ctx.fillStyle = themePalette.accent;
+          ctx.fillRect(road.x, lineY - 3, road.width, 6);
+          ctx.fillStyle = themePalette.raised;
+          var segW = road.width / 8;
+          for (var sq = 0; sq < 8; sq += 2) {
+            ctx.fillRect(road.x + sq * segW, lineY - 3, segW, 6);
+          }
+          ctx.fillStyle = themePalette.textSecondary;
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('CHECKPOINT', road.x + road.width / 2, lineY - 10);
+        }
+
         // Collectibles
         for (var c = 0; c < collectibles.length; c++) {
           var col = collectibles[c];
@@ -1998,7 +2733,7 @@
           ctx.font = '700 12px Inter, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          var sym = col.type.kind === 'fuel' ? 'F' : col.type.kind === 'boost' ? '⚡' : col.type.kind === 'life' ? '♥' : '★';
+          var sym = col.type.kind === 'fuel' ? 'F' : col.type.kind === 'boost' ? '⚡' : col.type.kind === 'life' ? '♥' : col.type.kind === 'coin' ? 'C' : col.type.kind === 'bonus' ? 'B' : col.type.kind === 'mystery' ? '?' : col.type.kind === 'key' ? 'K' : '★';
           ctx.fillText(sym, 0, 1);
           ctx.restore();
         }
@@ -2006,7 +2741,22 @@
         // Traffic
         for (var t = 0; t < traffic.length; t++) {
           var car = traffic[t];
-          drawCarShape(car.x, car.y, car.width, car.height, car.color, false, 0);
+          if (car.type === 'block') {
+            drawRoadblock(car.x, car.y, car.width, car.height);
+          } else {
+            drawCarShape(car.x, car.y, car.width, car.height, car.color, false, 0);
+            if (car.laneChangeState === 1) {
+              var dir = car.targetLane > car.lane ? 1 : -1;
+              var tx = car.x + dir * (car.width / 2 + 14);
+              ctx.fillStyle = themePalette.warning;
+              ctx.beginPath();
+              ctx.moveTo(tx + dir * 8, car.y);
+              ctx.lineTo(tx - dir * 7, car.y - 8);
+              ctx.lineTo(tx - dir * 7, car.y + 8);
+              ctx.closePath();
+              ctx.fill();
+            }
+          }
         }
 
         // Player Car (blink when invulnerable)
@@ -2156,15 +2906,18 @@
       }
 
       /* ===== Wiring Buttons & Init ===== */
-      document.getElementById('start-btn').addEventListener('click', startGame);
+      document.getElementById('start-btn').addEventListener('click', function () { startGame(selectedLevelId); });
       document.getElementById('how-to-btn').addEventListener('click', function () {
         currentState = GAME_STATE.HOWTO;
         showOverlay('howto-overlay');
       });
-      document.getElementById('howto-start-btn').addEventListener('click', startGame);
+      document.getElementById('howto-start-btn').addEventListener('click', function () { startGame(selectedLevelId); });
       document.getElementById('howto-back-btn').addEventListener('click', backToMenu);
-      document.getElementById('restart-btn').addEventListener('click', startGame);
+      document.getElementById('restart-btn').addEventListener('click', function () { startGame(currentLevelId); });
       document.getElementById('menu-btn').addEventListener('click', backToMenu);
+      document.getElementById('next-level-btn').addEventListener('click', function () { startGame(currentLevelId + 1); });
+      document.getElementById('lc-replay-btn').addEventListener('click', function () { startGame(currentLevelId); });
+      document.getElementById('lc-menu-btn').addEventListener('click', backToMenu);
       document.getElementById('resume-btn').addEventListener('click', resumeGame);
       document.getElementById('pause-restart-btn').addEventListener('click', startGame);
       document.getElementById('pause-menu-btn').addEventListener('click', backToMenu);
@@ -2227,7 +2980,13 @@
       populateThemeSelect();
       applyTheme(document.documentElement.dataset.theme || 'inovix-light', false);
       syncSettingsUI();
-      document.getElementById('high-score-display').textContent = highScore.toLocaleString();
+      loadProgress();
+      loadWallet();
+      updateHUD();
+      document.getElementById('high-score-display').textContent = (progress.bestScore[1] || highScore).toLocaleString();
+      buildLevelCards();
+      renderLevelCards();
+      syncLevelDisplay();
       resizeCanvas();
       initSideObjects();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
