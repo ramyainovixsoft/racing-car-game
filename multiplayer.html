@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Racing Car Game - Multiplayer</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/multiplayer.css">
+</head>
+<body>
+  <div id="game-container">
+    <header class="game-header">
+      <a href="/" class="lock" aria-label="INOVIX SOFTWARE LABS home">
+        <span class="w">INOVIX</span>
+        <span class="d">SOFTWARE LABS</span>
+        <span class="t">Engineering Intelligence. Securing the Future.</span>
+      </a>
+      <div class="header-actions">
+        <div class="theme-dd" id="theme-dd">
+          <button aria-expanded="false" aria-haspopup="listbox" aria-label="Select color theme" class="theme-btn" id="tt" type="button">
+            <span class="tsw" id="tt-swatch"></span>
+            <span class="tlabel" id="tt-label">Inovix Light</span>
+            <i data-lucide="chevron-down" class="ic"></i>
+          </button>
+          <div aria-label="Color themes" class="theme-menu" id="tt-menu" role="listbox"></div>
+        </div>
+        <button class="icon-btn" id="fullscreen-btn" aria-label="Toggle fullscreen" title="Fullscreen" type="button">
+          <i data-lucide="maximize" style="width:1.1rem;height:1.1rem;"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="canvas-wrapper" role="main" aria-label="Multiplayer racing canvas">
+      <canvas id="game-canvas"></canvas>
+
+      <div class="mp-hud" id="mp-hud" style="display:none;">
+        <div class="mp-hud-left">
+          <div class="mp-timer" id="race-timer">0:00.00</div>
+          <div class="mp-pos" id="race-position">Position -</div>
+        </div>
+        <div class="mp-hud-right">
+          <div class="mp-health" id="race-health">HEALTH 3</div>
+          <div class="mp-speed" id="race-speed">0 km/h</div>
+        </div>
+      </div>
+
+      <div class="mp-leaderboard" id="mp-leaderboard" style="display:none;">
+        <div class="mp-lb-title">Racers</div>
+        <div id="mp-lb-rows"></div>
+      </div>
+
+      <div class="mp-connections" id="mp-connections" style="display:none;">Connected</div>
+
+      <div class="overlay-panel active" id="lobby-overlay" role="dialog" aria-modal="true" aria-labelledby="lobby-title">
+        <div class="overlay-content mp-lobby">
+          <h1 class="overlay-title" id="lobby-title">Multiplayer</h1>
+          <p class="overlay-subtitle">Create a private room, join a friend with a code, or get matched with public racers.</p>
+
+          <div class="mp-identity">
+            <label class="setting-label" for="mp-username">Username</label>
+            <input class="in" id="mp-username" maxlength="16" placeholder="Guest" autocomplete="off">
+          </div>
+
+          <div class="mp-lobby-actions">
+            <button type="button" class="btn btn-primary" id="mp-create-private">
+              <i data-lucide="lock" style="width:1rem;height:1rem;"></i> Create Private Room
+            </button>
+            <button type="button" class="btn btn-primary" id="mp-create-public">
+              <i data-lucide="globe" style="width:1rem;height:1rem;"></i> Create Public Room
+            </button>
+            <div class="mp-join-row">
+              <input class="in" id="mp-join-code" maxlength="6" placeholder="ROOM CODE" autocomplete="off">
+              <button type="button" class="btn btn-ghost" id="mp-join">Join</button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="mp-matchmaking">
+              <i data-lucide="shuffle" style="width:1rem;height:1rem;"></i> Public Matchmaking
+            </button>
+            <button type="button" class="btn btn-ghost" id="mp-sp-mode">
+              <i data-lucide="flag" style="width:1rem;height:1rem;"></i> Single Player
+            </button>
+          </div>
+
+          <div class="mp-lobby-section" id="mp-lobby-panel" style="display:none;">
+            <div class="mp-room-code">
+              <span>Room Code</span>
+              <strong id="mp-code">-</strong>
+              <button type="button" class="btn btn-ghost sm" id="mp-copy-code">Copy</button>
+            </div>
+            <div class="mp-players" id="mp-players"></div>
+            <div class="mp-lobby-actions">
+              <button type="button" class="btn btn-primary" id="mp-ready">Mark Ready</button>
+              <button type="button" class="btn btn-ghost" id="mp-start" style="display:none;">Start Race</button>
+              <button type="button" class="btn btn-ghost" id="mp-leave">Leave Room</button>
+            </div>
+            <p class="mp-hint" id="mp-hint">Waiting for players... (need at least 2)</p>
+          </div>
+
+          <div class="mp-errors" id="mp-errors"></div>
+        </div>
+      </div>
+
+      <div class="overlay-panel" id="countdown-overlay" role="dialog" aria-modal="true" aria-labelledby="countdown-title">
+        <div class="overlay-content mp-countdown">
+          <h1 class="overlay-title" id="countdown-title">Get Ready</h1>
+          <div class="mp-countdown-num" id="countdown-num">3</div>
+        </div>
+      </div>
+
+      <div class="overlay-panel" id="results-overlay" role="dialog" aria-modal="true" aria-labelledby="results-title">
+        <div class="overlay-content">
+          <h1 class="overlay-title" id="results-title" style="color:var(--color-success);">Race Results</h1>
+          <p class="overlay-subtitle" id="results-subtitle">Final standings</p>
+          <div class="mp-results" id="mp-results"></div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="mp-play-again">Play Again</button>
+            <button type="button" class="btn btn-ghost" id="mp-results-lobby">Return to Lobby</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay-panel" id="connection-overlay" role="dialog" aria-modal="true" aria-labelledby="connection-title">
+        <div class="overlay-content">
+          <h1 class="overlay-title" id="connection-title">Connection Lost</h1>
+          <p class="overlay-subtitle">Attempting to reconnect to the server...</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="mp-reconnect">Reconnect</button>
+            <button type="button" class="btn btn-ghost" id="mp-disconnect">Return to Menu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="touch-controls" id="mp-touch-controls" aria-label="Touch controls">
+      <div class="touch-cluster">
+        <button type="button" class="touch-btn" id="mp-touch-left" aria-label="Steer left"><i data-lucide="arrow-left" style="width:1.2rem;height:1.2rem;"></i></button>
+        <button type="button" class="touch-btn" id="mp-touch-right" aria-label="Steer right"><i data-lucide="arrow-right" style="width:1.2rem;height:1.2rem;"></i></button>
+      </div>
+      <div class="touch-cluster">
+        <button type="button" class="touch-btn" id="mp-touch-brake" aria-label="Brake">BRAKE</button>
+        <button type="button" class="touch-btn boost" id="mp-touch-boost" aria-label="Nitro boost">BOOST</button>
+        <button type="button" class="touch-btn" id="mp-touch-gas" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/multiplayer.js"></script>
+</body>
+</html>
